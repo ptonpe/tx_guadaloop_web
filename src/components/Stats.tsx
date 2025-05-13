@@ -11,8 +11,8 @@ const Stats = () => {
       <div className="container mx-auto px-4 z-10">
         <div className="grid md:grid-cols-3 gap-12">
           {[
-            { number: "300+", label: "Team Members" },
-            { number: "500", label: "MPH Target Speed" },
+            { number: "80+", label: "Members" },
+            { number: "$40K+", label: "Fundraised" },
             { number: "15+", label: "Research Papers" },
           ].map((stat, index) => (
             <div key={index} className="text-center bg-black/30 backdrop-blur-sm p-10 rounded-lg border border-white/10">

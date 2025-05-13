@@ -1,19 +1,41 @@
-
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button } from "@/components/ui/button";
+import guad_logo from "../../public/guad_logo.png";
 
 const Header = () => {
+  const [showHeader, setShowHeader] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      setShowHeader(currentScrollY < 50 || currentScrollY < lastScrollY);
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md">
+    <header className={`fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md transition-transform duration-500 ${showHeader ? 'translate-y-0' : '-translate-y-full'}`}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
-          <div className="text-white font-bold text-xl">TEXAS GUADALOOP</div>
+          <div className="text-white font-bold text-xl">
+            <img src={guad_logo} alt="Guadaloop Logo" className="absolute top-4 left-4 w-14 h-auto" />
+          </div>
           <nav className="hidden md:flex space-x-8">
-            <a href="#about" className="text-gray-300 hover:text-white transition-colors">About</a>
-            <a href="#mission" className="text-gray-300 hover:text-white transition-colors">Mission</a>
-            <a href="#stats" className="text-gray-300 hover:text-white transition-colors">Impact</a>
+            {["mission", "Engineering", "Business", "Research", "sponsors", "press+events"].map((section, idx) => (
+              <a
+                key={idx}
+                href={`#${section}`}
+                className="relative text-gray-300 font-[Verdana] hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-0.5 after:bg-white after:transition-all after:duration-300 hover:after:w-full"
+              >
+                {section.replace("+", " & ").replace(/\b\w/g, c => c.toUpperCase())}
+              </a>
+            ))}
           </nav>
-          <Button variant="outline" className="border-white text-white hover:bg-white hover:text-black transition-colors">
+          <Button variant="outline" className="border-white text-white bg-transparent hover:text-black transition-colors">
             Join Us
           </Button>
         </div>

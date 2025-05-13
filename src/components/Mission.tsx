@@ -1,42 +1,59 @@
-
 import React from 'react';
 import { RocketIcon, AtomIcon, BrainCircuitIcon } from 'lucide-react';
+import { motion } from 'framer-motion';
+import video from "../../src/OCVideo.731558474.655356.mp4";
+
 
 const Mission = () => {
   return (
-    <section id="mission" className="relative min-h-screen flex items-center">
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518482872122-450d3f5a61d6')] bg-cover bg-center" />
-        <div className="absolute inset-0 bg-black/70" />
-      </div>
-      <div className="container mx-auto px-4 z-10">
-        <h2 className="text-3xl md:text-5xl font-bold text-white text-center mb-16">Our Mission</h2>
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              icon: RocketIcon,
-              title: "Innovation",
-              description: "Pushing the boundaries of transportation technology through cutting-edge research and development."
-            },
-            {
-              icon: AtomIcon,
-              title: "Sustainability",
-              description: "Creating eco-friendly transport solutions that minimize environmental impact while maximizing efficiency."
-            },
-            {
-              icon: BrainCircuitIcon,
-              title: "Education",
-              description: "Fostering the next generation of engineers and innovators through hands-on experience."
-            }
-          ].map((item, index) => (
-            <div key={index} className="relative bg-black/40 backdrop-blur-sm p-8 rounded-lg border border-white/10">
-              <div className="inline-block p-4 bg-white/10 rounded-lg mb-4">
-                <item.icon className="w-8 h-8 text-[#1EAEDB]" />
-              </div>
-              <h3 className="text-2xl font-bold text-white mb-4">{item.title}</h3>
-              <p className="text-gray-300">{item.description}</p>
-            </div>
+    <section id="mission" className="relative py-24 px-4 bg-black text-white">
+      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 bg-repeat" />
+      <div className="relative max-w-6xl mx-auto text-center">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-4xl md:text-5xl font-bold mb-6"
+        >
+          Our Mission
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className="text-lg max-w-3xl mx-auto text-gray-300"
+        >
+          Innovating transportation with prototype hyperloop technology. Join us in revolutionizing how we move goods and people.
+        </motion.p>
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {["Innovation", "Sustainability", "Education"].map((item, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.2, duration: 0.6 }}
+              className="bg-[#111] p-6 rounded-xl shadow hover:shadow-lg transition"
+            >
+              <h3 className="text-xl font-semibold mb-2">{item}</h3>
+              <p className="text-gray-400">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat.</p>
+            </motion.div>
           ))}
+        </div>
+
+        {/* Video Section */}
+        <div className="mt-12">
+          <h2 className="text-2xl font-bold text-center "></h2>
+          <div className="flex justify-center">
+            <video
+              width="660"
+              height="415"
+              controls
+              className="rounded-lg"
+            >
+              <source src={video} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
       </div>
     </section>
