@@ -22,11 +22,11 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
-          className="text-white text-5xl font-medium tracking-wide font-[Verdana] uppercase"
+          className="text-white text-5xl font-medium tracking-wide font-heading uppercase"
         >
           Texas Guadaloop
         </motion.h1>
-        <Button className="mt-10 border-2 border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors px-8 py-4 text-lg">
+        <Button className="mt-10 border-2 border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors px-8 py-4 text-lg font-sans">
           LEARN MORE
         </Button>
       </div>

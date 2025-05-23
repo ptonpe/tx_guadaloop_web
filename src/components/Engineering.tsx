@@ -99,8 +99,8 @@ const Engineering = () => {
   };
 
   return (
-    <section className="relative bg-black text-white py-24 px-6 font-[Verdana]">
-      <h2 className="text-4xl text-center mb-10">Engineering Teams</h2>
+    <section className="relative bg-black text-white py-24 px-6 font-sans">
+      <h2 className="text-4xl text-center mb-10 font-heading font-bold">Engineering Teams</h2>
       <div className="relative max-w-5xl mx-auto">
         <img
           src={diagram}
@@ -127,8 +127,8 @@ const Engineering = () => {
             className="absolute bg-[#111] p-6 rounded-lg w-72 z-10 border border-gray-700 shadow-xl"
             style={{ top: active.position.top, left: `calc(${active.position.left} + 5%)` }}
           >
-            <h3 className="text-xl font-semibold mb-2">{active.label}</h3>
-            <p className="text-gray-300 text-sm mb-3">{active.description}</p>
+            <h3 className="text-xl font-semibold mb-2 font-heading">{active.label}</h3>
+            <p className="text-gray-300 text-sm mb-3 font-sans">{active.description}</p>
             <div className="flex flex-wrap gap-2">
               {active.skills.map((skill, i) => (
                 <span key={i} className="bg-gray-800 px-2 py-1 rounded text-xs">
@@ -140,7 +140,7 @@ const Engineering = () => {
         )}
       </div>
 
-      {/* sliding window */}
+      
       <div className="mt-24 space-y-24" ref={sliderRef}>
         {teams.map(team => (
           <section id={`team-${team.id}`} key={team.id} className="scroll-mt-20">
@@ -153,8 +153,8 @@ const Engineering = () => {
                   transition={{ duration: 0.6 }}
                   className="text-gray-300 space-y-4"
                 >
-                  <p><strong>What We're Working On:</strong> {team.content.current}</p>
-                  <p><strong>Past Work:</strong> {team.content.past}</p>
+                  <p className='font-sans'><strong>What We're Working On:</strong> {team.content.current}</p>
+                  <p className='font-sans'><strong>Past Work:</strong> {team.content.past}</p>
                   <div className="flex flex-wrap gap-2">
                     {team.skills.map((skill, i) => (
                       <span key={i} className="bg-white/10 text-white text-sm px-2 py-1 rounded">

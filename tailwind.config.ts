@@ -87,6 +87,10 @@ export default {
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.5s ease-out",
       },
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        heading: ['"Space Grotesk"', 'sans-serif'],
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],

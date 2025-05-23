@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Engineering from "./components/Engineering";
 import Layout from "./components/Layout";
+import Business from "./components/Business";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ const App = () => (
       <Route path="/" element={<Layout />}>
         <Route index element={<Index />} />
         <Route path="engineering" element={<Engineering />} />
+        <Route path="business" element={<Business />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>

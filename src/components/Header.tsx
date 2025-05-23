@@ -28,11 +28,11 @@ const Header = () => {
             </Link>
           </div>
           <nav className="hidden md:flex space-x-8">
-            {["Engineering", "Business", "Research", "sponsors", "press+events"].map((section, idx) => (
+            {["Leadership", "Engineering", "Business", "Research", "sponsors", "press+events"].map((section, idx) => (
               <a
                 key={idx}
                 href={`${section}`}
-                className="relative text-gray-300 font-[Verdana] hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-0.5 after:bg-white after:transition-all after:duration-300 hover:after:w-full"
+                className="relative text-gray-300 font-heading hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-0.5 after:bg-white after:transition-all after:duration-300 hover:after:w-full"
               >
                 {section.replace("+", " & ").replace(/\b\w/g, c => c.toUpperCase())}
               </a>
