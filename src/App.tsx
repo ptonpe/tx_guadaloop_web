@@ -8,7 +8,7 @@ import NotFound from "./pages/NotFound";
 import Engineering from "./components/Engineering";
 import Layout from "./components/Layout";
 import Business from "./components/Business";
-
+import Research from "./components/Research";
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -22,6 +22,7 @@ const App = () => (
         <Route index element={<Index />} />
         <Route path="engineering" element={<Engineering />} />
         <Route path="business" element={<Business />} />
+        <Route path="research" element={<Research />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
