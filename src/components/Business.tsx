@@ -21,7 +21,7 @@ const Business = () => {
   }, [activeTeam]);
 
   return (
-    <section className="bg-gradient-to-b from-black via-zinc-900 to-black text-white py-24 px-6 font-grotesk">
+    <section className="bg-gradient-to-b from-black via-zinc-900 to-black text-white py-24 px-6">
       <div className="text-center mb-12">
         <motion.h2 
           initial={{ opacity: 0, y: -20 }} 
@@ -63,7 +63,7 @@ const Business = () => {
                 <>
                   <h3 className="text-2xl font-semibold mb-2 text-white/90">Internal Development</h3>
                   <p className="text-gray-300 mb-4">
-                    Enhancing structure through analytics, dev, logistics, and planning.
+                  Enhancing the organizational structure using analytics to draw actionable ideas, develop the website, manage competition logistics, and plan events.
                   </p>
                   <ul className="text-sm text-white/80 space-y-1 list-disc pl-5">
                     <li>Professional Development Events</li>
@@ -92,7 +92,7 @@ const Business = () => {
                 <>
                   <h3 className="text-2xl font-semibold mb-2 text-white/90">Fundraising</h3>
                   <p className="text-gray-300 mb-4">
-                    Driving funding through strategy, networking, and pitching.
+                  Develop and implement strategies to secure funding for the hyperloop project.
                   </p>
                   <ul className="text-sm text-white/80 space-y-1 list-disc pl-5">
                     <li>Sponsorship Acquisition</li>
@@ -106,7 +106,7 @@ const Business = () => {
                 <>
                   <h3 className="text-2xl font-semibold mb-2 text-white/90">Procurement</h3>
                   <p className="text-gray-300 mb-4">
-                    Efficient sourcing and part acquisition under budget.
+                  Manage the sourcing and acquisition of engineering materials and equipment for project timelines
                   </p>
                   <ul className="text-sm text-white/80 space-y-1 list-disc pl-5">
                     <li>Cross-Functional with Engineering</li>
