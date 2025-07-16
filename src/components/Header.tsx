@@ -38,7 +38,7 @@ const Header = () => {
               </a>
             ))}
           </nav>
-          <Button variant="outline" className="border-white text-white bg-transparent hover:text-black transition-colors">
+          <Button variant="outline" className="border-white text-white bg-transparent hover:text-black transition-colors" onClick={() => window.open("https://linktr.ee/txguadaloop")}>
             Join Us
           </Button>
         </div>
