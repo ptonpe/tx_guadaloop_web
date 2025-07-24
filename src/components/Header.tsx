@@ -28,7 +28,7 @@ const Header = () => {
             </Link>
           </div>
           <nav className="hidden md:flex space-x-8">
-            {["Leadership", "Engineering", "Business", "Research", "sponsors", "press+events"].map((section, idx) => (
+              {["Leadership", "Engineering", "Business", "Research", "Sponsors", "Press+Events"].map((section, idx) => (
               <a
                 key={idx}
                 href={`${section}`}
