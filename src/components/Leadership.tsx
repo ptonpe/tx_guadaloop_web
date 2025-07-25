@@ -109,69 +109,49 @@ const bizLeads = [
   },
 ];
 
-// ==== POD COMPONENT ====
-function PodCard({ person }) {
-    const [hovered, setHovered] = useState(false);
-  
-    return (
-      <motion.div
-        layout
-        initial={false}
-        animate={{
-          scale: hovered ? 1 : 1,
-          zIndex: hovered ? 30 : 1,
-          boxShadow: hovered
-            ? "0 8px 40px 0 rgba(111,181,232,0.32)"
-            : "0 1px 6px 0 rgba(0,0,0,0.22)",
-        }}
-        transition={{ type: "spring", stiffness: 300, damping: 22 }}
-        className={`relative bg-gradient-to-br from-[#101b2c] to-[#221a13] rounded-full border-4 border-[#6FB5E8] flex flex-col items-center justify-center w-52 h-52 cursor-pointer shadow-lg hover:scale-105 transition-transform duration-200 overflow-hidden`}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-      >
-        {/* BLAST EFFECT */}
-        {hovered && (
-          <motion.div
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-16 bg-gradient-to-r from-[#6FB5E8]/50 to-[#B66A3D]/40 rounded-full blur-2xl opacity-70 z-[-1]"
-            initial={{ scale: 0.7, opacity: 0 }}
-            animate={{ scale: 1.15, opacity: 1 }}
-            exit={{ scale: 1.3, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          />
-        )}
-  
-        {/* PROFILE PIC + OVERLAY */}
-        <div className="relative flex flex-col items-center justify-center w-full h-full">
-          <img
-            src={person.img}
-            alt={person.name}
-            className="rounded-full w-24 h-24 object-cover border-2 border-white shadow transition duration-200"
-            style={{ filter: hovered ? "brightness(0.7) blur(1px)" : "none" }}
-          />
-          <div className="mt-2 text-white font-bold text-lg z-10">{person.name}</div>
-          <div className="text-xs text-[#B66A3D] z-10">{person.title}</div>
-  
-          <AnimatePresence>
-            {hovered && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.88 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.25 }}
-                className="absolute top-0 left-0 w-full h-full flex flex-col justify-center items-center bg-zinc-900/90 border-2 border-[#B66A3D] rounded-full p-6 z-20"
-              >
-                <div className="text-white text-[15px] font-semibold mb-1 text-center">
-                  {person.bio}
-                </div>
-                <div className="text-xs text-gray-300 italic text-center">“{person.fun}”</div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.div>
-    );
-  }
-  
+function LeaderCard({ person }) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <motion.a
+      href={person.linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+      layout
+      initial={false}
+      animate={{
+        scale: hovered ? 1.02 : 1,
+        boxShadow: hovered
+          ? "0 12px 32px rgba(111,181,232,0.25)"
+          : "0 4px 12px rgba(0,0,0,0.2)",
+      }}
+      transition={{ type: "spring", stiffness: 260, damping: 24 }}
+      className="group bg-gradient-to-br from-[#182335]/60 to-[#2a211b]/60 rounded-xl overflow-hidden border border-[#6FB5E8]/20 w-72 h-[360px] cursor-pointer transition-all duration-200"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {/* Image Section */}
+      <div className="w-full h-[65%] overflow-hidden">
+        <img
+          src={person.img}
+          alt={person.name}
+          className="w-full h-full object-cover transition duration-300 group-hover:scale-105"
+          style={{ filter: hovered ? "brightness(0.85)" : "none" }}
+        />
+      </div>
+
+      {/* Text Section */}
+      <div className="px-4 py-4 text-center">
+        <div className="text-white text-lg font-bold">{person.name}</div>
+        <div className="text-[#B66A3D] text-sm font-medium mt-1">{person.title}</div>
+        <div className="text-white/80 text-sm mt-2">{person.major}</div>
+        <div className="text-white/60 text-sm">{person.year}</div>
+      </div>
+    </motion.a>
+  );
+}
+
+
 // ==== TEAM SECTION WITH TRACK ====
 const Section = ({ title, people }) => {
     return (
@@ -206,7 +186,7 @@ const Section = ({ title, people }) => {
           </svg>
           {/* --- PODS --- */}
           {people.map((person, idx) => (
-            <PodCard
+            <LeaderCard
               key={idx}
               person={person}
               // no active/onClick needed now!
