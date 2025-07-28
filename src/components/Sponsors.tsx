@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 // ---- LOGO ASSETS ----
 import blueOrigin from "../logos/blue-origin-logo.png";
 import greenFund from "../logos/green-fund-logo.webp";
-import lockheedMartin from "../logos/lockheed-logo.jpg";
+import lockheedMartin from "../logos/lockheed-logo.png";
 import tarka from "../logos/tarka-logo.jpg";
 import vicor from "../logos/vicor-logo.webp";
 import mws from "../logos/mws-logo.jpg";
@@ -78,13 +78,13 @@ function LogoCarousel({ sponsors, speed = 40 }) {
                                 rotate: i % 2 === 0 ? 0 : 0,
                                 filter: "brightness(1.15)",
                             }}
-                            className="flex items-center justify-center w-48 h-32 transition-all duration-200 bg-zinc-950/80"
+                            className="flex items-center justify-center w-48 h-32 transition-all duration-200 "
                         // no border, no shadow, bg same as carousel
                         >
                             <img
                                 src={s.img}
                                 alt={s.name}
-                                className="max-h-24 max-w-[168px] object-contain drop-shadow-[0_4px_24px_#10121e]"
+                                className="max-h-24 max-w-[168px] object-contain "
                                 draggable={false}
                             />
                         </motion.div>

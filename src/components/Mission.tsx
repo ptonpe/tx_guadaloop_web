@@ -3,7 +3,99 @@ import { RocketIcon, AtomIcon, BrainCircuitIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import video from "../../src/OCVideo.731558474.655356.mp4";
 
+import lockheedMartin from "../logos/lockheed-logo.png";
+import glovo from "../logos/glovo-logo.png";
+import vrbo from "../logos/vrbo-logo.png";
+import tesla from "../logos/tesla-logo.png";
+import amazon from "../logos/amazon-logo.png";
+import ford from "../logos/ford-logo.png";
+import jpl from "../logos/jpl-logo.png";
+import deloitte from "../logos/deloitte-logo.png";
+import apple from "../logos/apple-logo.png";
+import microsoft from "../logos/msft-logo.png";
+import spacex from "../logos/spacex-logo.png";
+import honda from "../logos/honda-logo.png";
+import toyota from "../logos/toyota-logo.png";
+import exxon from "../logos/exxon-logo.png";
+import mitMediaLab from "../logos/mit-logo.png";
+import txDot from "../logos/txdot-logo.png";
+import google from "../logos/google-log.png";
+import gm from "../logos/gm-logo.png";
+import mckinsey from "../logos/mckinsey-logo.png";
+import magicLeap from "../logos/magic-leap-logo.png";
+import ibm from "../logos/ibm-logo.png";
+import caterpillar from "../logos/caterpillar-logo.png";
 
+const companies = [
+  { name: "Glovo", img: glovo },
+  { name: "Vrbo", img: vrbo },
+  { name: "Tesla", img: tesla },
+  { name: "Amazon", img: amazon },
+  { name: "Ford", img: ford },
+  { name: "NASA Jet Propulsion Laboratory", img: jpl },
+  { name: "Deloitte", img: deloitte },
+  { name: "Apple", img: apple },
+  { name: "Lockheed Martin", img: lockheedMartin },
+  { name: "Microsoft", img: microsoft },
+  { name: "SpaceX", img: spacex },
+  { name: "Honda", img: honda },
+  { name: "Toyota", img: toyota },
+  { name: "Exxon", img: exxon },
+  { name: "MIT Media Lab", img: mitMediaLab },
+  { name: "Texas Department of Transportation", img: txDot },
+  { name: "Google", img: google },
+  { name: "GM", img: gm },
+  { name: "McKinsey & Company", img: mckinsey },
+  { name: "Magic Leap", img: magicLeap },
+  { name: "IBM", img: ibm },
+  { name: "Caterpillar", img: caterpillar },
+];
+
+
+
+function LogoCarousel({ companies, speed = 40 }) {
+  const logos = [...companies, ...companies];
+  return (
+      <div className="w-full overflow-x-hidden py-10 select-none bg-zinc-950/80 shadow-2xl">
+          <motion.div
+              className="flex gap-28 items-center"
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{
+                  repeat: Infinity,
+                  repeatType: "loop",
+                  ease: "linear",
+                  duration: speed,
+              }}
+              style={{ width: "max-content" }}
+          >
+              {logos.map((s, i) => (
+                  <div
+                      key={i}
+                      className="flex flex-col items-center min-w-[200px] mx-2 group"
+                  >
+                      <motion.div
+                          whileHover={{
+                              scale: 1.12,
+                              y: -12,
+                              rotate: i % 2 === 0 ? 0 : 0,
+                              filter: "brightness(1.15)",
+                          }}
+                          className="flex items-center justify-center w-48 h-32 transition-all duration-200 "
+                      // no border, no shadow, bg same as carousel
+                      >
+                          <img
+                              src={s.img}
+                              className="max-h-28 max-w-[200px] object-contain "
+                              draggable={false}
+                          />
+                      </motion.div>
+                      
+                  </div>
+              ))}
+          </motion.div>
+      </div>
+  );
+}
 const Mission = () => {
   return (
     <section id="mission" className="relative py-24 px-4 bg-black text-white">
@@ -55,7 +147,20 @@ const Mission = () => {
             </video>
           </div>
         </div>
+        
       </div>
+      <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-4xl font-bold text-center mt-20"
+        >
+          Placement
+        </motion.h2>
+
+        <div className="max-w-10xl mx-auto">
+                <LogoCarousel companies={companies} speed={60} />
+        </div>
     </section>
   );
 };

@@ -3,12 +3,41 @@ import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from "react";
+import ehwPic from "../gallery/ehw-landing.jpg";
 import groupPic from "../gallery/group-pic.png";
 
-const Hero = () => {
-  const [showOrgPic, setShowOrgPic] = useState(false);
+import pic1 from "../gallery/IMG_3734.jpeg";
+import pic2 from "../gallery/IMG_3749.jpeg";
+import pic3 from "../gallery/IMG_5987.jpeg";
+import pic4 from "../gallery/IMG_6030.jpeg";
+import pic5 from "../gallery/IMG_9284.jpeg";
+import levitationPic from "../gallery/levitation-workday1.jpg";
+import levitationPic2 from "../gallery/levitation-workday2.jpg";
+import structuresPic from "../gallery/structures-workday.jpg";
 
-  const toggleBackground = () => setShowOrgPic(prev => !prev);
+
+const images = [
+  pic1,
+  pic2,
+  pic3,
+  pic4,
+  pic5,
+  levitationPic,
+  levitationPic2,
+  structuresPic,
+];
+
+
+const Hero = () => {
+  const [backgroundIndex, setBackgroundIndex] = useState(0);
+
+  const backgrounds = [
+    "url('https://img.pikbest.com/wp/202405/twilight-the-future-of-transportation-hyperloop-concept-in-a-setting-3d-render_9836706.jpg!w700wp')",
+    `url(${groupPic})`,
+    `url(${ehwPic})`
+  ];
+
+  const toggleBackground = () => setBackgroundIndex(prev => (prev + 1) % backgrounds.length);
 
   const scrollToMission = () => {
     document.getElementById("mission")?.scrollIntoView({
@@ -16,27 +45,25 @@ const Hero = () => {
     });
   };
 
+  
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Layers */}
       <AnimatePresence initial={false}>
         <motion.div
-          key={showOrgPic ? "org" : "hyperloop"}
+          key={backgroundIndex}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8 }}
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: showOrgPic
-              ? `url(${groupPic})`
-              : "url('https://img.pikbest.com/wp/202405/twilight-the-future-of-transportation-hyperloop-concept-in-a-setting-3d-render_9836706.jpg!w700wp')"
+            backgroundImage: backgrounds[backgroundIndex]
           }}
         />
       </AnimatePresence>
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/40 z-0" />
 
-      {/* Content */}
       <div className="container mx-auto px-4 z-10 text-left">
         <p className="text-lg md:text-xl text-[#1EAEDB] mb-4 animate-fade-in">
           FUTURE OF TRANSPORT
@@ -66,7 +93,6 @@ const Hero = () => {
         />
       </button>
 
-      {/* Scroll Button */}
       <button
         onClick={scrollToMission}
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce z-10"
@@ -84,16 +110,22 @@ export default Hero;
 
 export const Gallery = () => {
   return (
-    <section className="bg-black text-white py-20 px-4">
+    <section className="bg-black text-white px-4 mb-20 ">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-center mb-10">Gallery (Coming Soon)</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[...Array(8)].map((_, i) => (
+        <h2 className="text-4xl font-bold text-center mb-12">
+          Gallery
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {images.map((src, i) => (
             <div
               key={i}
-              className="w-full h-48 bg-gray-800 flex items-center justify-center text-gray-500 text-sm border border-gray-700"
+              className="group overflow-hidden rounded-xl border border-gray-700 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
             >
-              Placeholder
+              <img
+                src={src}
+                alt={`Gallery Image ${i + 1}`}
+                className="w-full h-48 object-cover transition-transform duration-300"
+              />
             </div>
           ))}
         </div>
