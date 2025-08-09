@@ -98,7 +98,7 @@ function LogoCarousel({ companies, speed = 40 }) {
 }
 const Mission = () => {
   return (
-    <section id="mission" className="relative py-24 px-4 bg-black text-white">
+    <section id="mission" className="relative py-24 px-4 bg-black text-white font-heading">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 bg-repeat" />
       <div className="relative max-w-6xl mx-auto text-center">
         <motion.h2
@@ -153,7 +153,7 @@ const Mission = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-4xl font-bold text-center mt-20"
+          className="text-4xl font-bold text-center mt-20 font-heading"
         >
           Placement
         </motion.h2>

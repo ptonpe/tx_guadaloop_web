@@ -1,136 +1,242 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useId, useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Briefcase,
+  Camera,
+  PiggyBank,
+  PackageSearch,
+  Sparkles,
+  ChevronRight,
+} from "lucide-react";
 
-const tabs = [
-  { id: 'internal', label: 'Internal Dev' },
-  { id: 'media', label: 'Media' },
-  { id: 'fundraising', label: 'Fundraising' },
-  { id: 'procurement', label: 'Procurement' },
-];
+const TEAMS = [
+  {
+    id: "internal",
+    label: "Internal Dev",
+    blurb:
+      "Enhancing the organizational structure using analytics to draw actionable ideas, develop the website, manage competition logistics, and plan events.",
+    bullets: [
+      "Professional Development Events",
+      "Project Management",
+      "Website Development",
+      "Analytics",
+      "Competition Logistics",
+    ],
+    icon: Briefcase,
+    image: "/images/internal-showcase.png",
+  },
+  {
+    id: "media",
+    label: "Media",
+    blurb:
+      "Manage the organization's external communication channels and media presence.",
+    bullets: [
+      "Videography & Photography",
+      "Clothing Design & Branding",
+      "Press Releases",
+      "News Outlet Coordination",
+    ],
+    icon: Camera,
+    image: "/images/media-showcase.png",
+  },
+  {
+    id: "fundraising",
+    label: "Fundraising",
+    blurb:
+      "Develop and implement strategies to secure funding for the hyperloop project.",
+    bullets: [
+      "Sponsorship Acquisition",
+      "Pitch Decks",
+      "Networking Events",
+      "Grant Writing & Crowdfunding",
+    ],
+    icon: PiggyBank,
+    image: "/images/fundraising-showcase.png",
+  },
+  {
+    id: "procurement",
+    label: "Procurement",
+    blurb:
+      "Manage the sourcing and acquisition of engineering materials and equipment for project timelines.",
+    bullets: [
+      "Cross-Functional with Engineering",
+      "Cost Optimization",
+      "Supplier Negotiation",
+    ],
+    icon: PackageSearch,
+    image: "/images/procurement-showcase.png",
+  },
+] as const;
 
-const Business = () => {
-  const [activeTeam, setActiveTeam] = useState('internal');
+const cx = (...xs: Array<string | false | undefined>) => xs.filter(Boolean).join(" ");
+
+export default function BusinessTeams() {
+  const id = useId();
+  const [active, setActive] = useState<(typeof TEAMS)[number]["id"]>("internal");
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      const currentIndex = tabs.findIndex(tab => tab.id === activeTeam);
-      const nextIndex = (currentIndex + 1) % tabs.length;
-      setActiveTeam(tabs[nextIndex].id);
-    }, 8000);
-    return () => clearInterval(interval);
-  }, [activeTeam]);
+    if (paused) return;
+    const t = setInterval(() => {
+      const i = TEAMS.findIndex((t) => t.id === active);
+      setActive(TEAMS[(i + 1) % TEAMS.length].id);
+    }, 7500);
+    return () => clearInterval(t);
+  }, [active, paused]);
+
+  const activeTeam = useMemo(() => TEAMS.find((t) => t.id === active)!, [active]);
 
   return (
-    <section className="bg-gradient-to-b from-black via-zinc-900 to-black text-white py-24 px-6">
+    <section
+      className="relative isolate bg-gradient-to-b from-black via-zinc-900 to-black text-white py-24 px-6 overflow-hidden"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      aria-labelledby={`${id}-title`}
+    >
+      <GridBackdrop />
+
       <div className="text-center mb-12">
-        <motion.h2 
-          initial={{ opacity: 0, y: -20 }} 
-          animate={{ opacity: 1, y: 0 }} 
-          transition={{ duration: 0.8 }}
-          className="text-4xl font-semibold tracking-wide text-white/90"
+        <motion.h2
+          id={`${id}-title`}
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl md:text-5xl font-semibold tracking-tight text-white font-heading"
         >
           Business Teams
         </motion.h2>
-        <p className="text-gray-400 mt-3 text-lg">The strategy, media, and ops behind the pod.</p>
+        <p className="text-white/70 mt-3 text-lg">
+          the strategy, media, and operations behind the pod.
+        </p>
       </div>
 
-      <div className="flex justify-center gap-4 mb-12 flex-wrap">
-        {tabs.map(tab => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTeam(tab.id)}
-            className={`px-6 py-2 rounded-full transition-all duration-300 backdrop-blur-md ${
-              activeTeam === tab.id ? 'bg-white text-black font-semibold shadow' : 'bg-white/10 text-white hover:bg-white/20 border border-white/10'
-            }`}
-          >
-            {tab.label}
-          </button>
+      <nav
+        className="mx-auto flex w-full max-w-3xl items-center justify-center gap-2 rounded-full bg-white/5 p-2 backdrop-blur"
+        role="tablist"
+        aria-label="Business teams"
+      >
+        {TEAMS.map((t) => (
+          <TabPill
+            key={t.id}
+            active={active === t.id}
+            onClick={() => setActive(t.id)}
+            icon={<t.icon className="h-4 w-4" aria-hidden />}
+            label={t.label}
+          />
         ))}
-      </div>
+      </nav>
 
-      <div className="max-w-7xl mx-auto relative min-h-[25rem] rounded-xl overflow-hidden shadow-xl">
+      <div className="mx-auto mt-12 grid w-full max-w-7xl grid-cols-1 gap-8 md:grid-cols-2">
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeTeam}
-            initial={{ opacity: 0, y: 30 }}
+            key={active}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -30 }}
-            transition={{ duration: 0.6 }}
-            className="grid md:grid-cols-2 gap-12 items-center p-8 bg-zinc-950/70 backdrop-blur-lg rounded-xl"
+            exit={{ opacity: 0, y: -18 }}
+            transition={{ duration: 0.45 }}
+            className="relative rounded-2xl bg-zinc-950/70 p-8 shadow-2xl ring-1 ring-white/10 backdrop-blur-lg"
           >
-            <div>
-              {activeTeam === 'internal' && (
-                <>
-                  <h3 className="text-2xl font-semibold mb-2 text-white/90">Internal Development</h3>
-                  <p className="text-gray-300 mb-4">
-                  Enhancing the organizational structure using analytics to draw actionable ideas, develop the website, manage competition logistics, and plan events.
-                  </p>
-                  <ul className="text-sm text-white/80 space-y-1 list-disc pl-5">
-                    <li>Professional Development Events</li>
-                    <li>Project Management</li>
-                    <li>Website Development</li>
-                    <li>Analytics</li>
-                    <li>Competition Logistics</li>
-                  </ul>
-                </>
-              )}
-              {activeTeam === 'media' && (
-                <>
-                  <h3 className="text-2xl font-semibold mb-2 text-white/90">Media</h3>
-                  <p className="text-gray-300 mb-4">
-                    Managing the organization's external communication channels and media presence.
-                  </p>
-                  <ul className="text-sm text-white/80 space-y-1 list-disc pl-5">
-                    <li>Videography & Photography</li>
-                    <li>Clothing Design & Branding</li>
-                    <li>Press Releases</li>
-                    <li>News Outlet Coordination</li>
-                  </ul>
-                </>
-              )}
-              {activeTeam === 'fundraising' && (
-                <>
-                  <h3 className="text-2xl font-semibold mb-2 text-white/90">Fundraising</h3>
-                  <p className="text-gray-300 mb-4">
-                  Develop and implement strategies to secure funding for the hyperloop project.
-                  </p>
-                  <ul className="text-sm text-white/80 space-y-1 list-disc pl-5">
-                    <li>Sponsorship Acquisition</li>
-                    <li>Pitch Decks</li>
-                    <li>Networking Events</li>
-                    <li>Grant Writing & Crowdfunding</li>
-                  </ul>
-                </>
-              )}
-              {activeTeam === 'procurement' && (
-                <>
-                  <h3 className="text-2xl font-semibold mb-2 text-white/90">Procurement</h3>
-                  <p className="text-gray-300 mb-4">
-                  Manage the sourcing and acquisition of engineering materials and equipment for project timelines
-                  </p>
-                  <ul className="text-sm text-white/80 space-y-1 list-disc pl-5">
-                    <li>Cross-Functional with Engineering</li>
-                    <li>Cost Optimization</li>
-                    <li>Supplier Negotiation</li>
-                  </ul>
-                </>
-              )}
+            <div className="flex items-start gap-3">
+              <div className="rounded-xl bg-white/10 p-2 ring-1 ring-white/15">
+                <activeTeam.icon className="h-6 w-6" aria-hidden />
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold text-white/90">
+                  {activeTeam.label}
+                </h3>
+                <p className="mt-2 text-white/70">{activeTeam.blurb}</p>
+              </div>
             </div>
 
-            <motion.img
-              key={`img-${activeTeam}`}
-              src={`/images/${activeTeam}-showcase.png`}
-              alt={`${activeTeam} image`}
-              className="rounded-xl w-full h-64 object-cover shadow-2xl"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-            />
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {activeTeam.bullets.map((b) => (
+                <li
+                  key={b}
+                  className="group inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-white/80"
+                >
+                  <Sparkles className="h-3.5 w-3.5 opacity-70" aria-hidden />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+
+            
+          </motion.div>
+        </AnimatePresence>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`img-${active}`}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -18 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="relative"
+          >
+            <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/0 shadow-2xl md:h-[24rem]">
+              <img
+                src={activeTeam.image}
+                alt={`${activeTeam.id} showcase`}
+                className="h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
+            </div>
           </motion.div>
         </AnimatePresence>
       </div>
     </section>
   );
-};
+}
 
-export default Business;
+function TabPill({
+  active,
+  onClick,
+  label,
+  icon,
+}: {
+  active: boolean;
+  onClick: () => void;
+  label: string;
+  icon: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={active}
+      onClick={onClick}
+      className={cx(
+        "relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors",
+        active ? "text-black" : "text-white/85 hover:text-white"
+      )}
+    >
+      {active && (
+        <motion.span
+          layoutId="pill"
+          className="absolute inset-0 rounded-full bg-white shadow"
+          transition={{ type: "spring", stiffness: 500, damping: 40 }}
+        />
+      )}
+      <span className="relative z-10 flex items-center gap-2">
+        {icon}
+        {label}
+      </span>
+    </button>
+  );
+}
+
+function GridBackdrop() {
+  return (
+    <svg
+      aria-hidden
+      className="absolute inset-0 -z-20 h-full w-full opacity-[0.08]"
+    >
+      <defs>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grid)" />
+    </svg>
+  );
+}

@@ -76,7 +76,10 @@ const Hero = () => {
         >
           Texas Guadaloop
         </motion.h1>
-        <Button className="mt-10 border-2 border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors px-8 py-4 text-lg font-sans">
+        <Button 
+          onClick={scrollToMission}
+          className="mt-10 border-2 border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors px-8 py-4 text-lg font-sans"
+        >
           LEARN MORE
         </Button>
       </div>
@@ -110,9 +113,9 @@ export default Hero;
 
 export const Gallery = () => {
   return (
-    <section className="bg-black text-white px-4 mb-20 ">
+    <section className="bg-black text-white px-4 mb-20 font-sans">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold text-center mb-12">
+        <h2 className="text-4xl font-bold text-center mb-12 font-heading">
           Gallery
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
