@@ -11,6 +11,7 @@ import Business from "./components/Business";
 import Research from "./components/Research";
 import Leadership from "./components/Leadership";
 import Sponsors from "./components/Sponsors";
+import Press from "./components/Press";
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -27,7 +28,7 @@ const App = () => (
         <Route path="research" element={<Research />} />
         <Route path="leadership" element={<Leadership />} />
         <Route path="sponsors" element={<Sponsors />} />
-
+        <Route path="Press+Events" element={<Press />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>

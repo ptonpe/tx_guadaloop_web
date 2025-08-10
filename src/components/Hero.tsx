@@ -32,7 +32,6 @@ const Hero = () => {
   const [backgroundIndex, setBackgroundIndex] = useState(0);
 
   const backgrounds = [
-    "url('https://img.pikbest.com/wp/202405/twilight-the-future-of-transportation-hyperloop-concept-in-a-setting-3d-render_9836706.jpg!w700wp')",
     `url(${groupPic})`,
     `url(${ehwPic})`
   ];
