@@ -153,34 +153,34 @@ function TeamGallery({ images = [], label }: { images: string[]; label: string }
   return (
     <>
       {/* desktop/tablet: big hero + two stacked */}
-      <div className="hidden md:grid md:grid-cols-12 gap-3 w-full">
-        {/* HERO left, centered vertically */}
+      <div className="hidden md:grid md:grid-cols-12 gap-3 w-full items-center">
+        {/* HERO */}
         <button
           onClick={() => openImg(0)}
-          className="md:col-span-7 place-self-center relative w-full overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow"
+          className="md:col-span-7 relative overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow self-center"
         >
-          <div className="aspect-[16/9] w-full">
-            <img src={images[0]} alt={`${label} hero`} className="h-full w-full object-cover" />
-          </div>
+          <img src={images[0]} alt={`${label} hero`} className="h-full w-full object-cover" />
           <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 rounded-xl" />
         </button>
 
-        {/* two stacked thumbs, equal height */}
-        <div className="md:col-span-5 grid grid-rows-2 gap-3 min-h-full">
+        {/* STACKED */}
+        <div className="md:col-span-5 grid grid-rows-2 gap-3 self-start">
           <button
             onClick={() => openImg(1)}
-            className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow h-full"
+            className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow aspect-[16/9]"
           >
             <img src={images[1]} alt={`${label} 2`} className="h-full w-full object-cover" />
           </button>
           <button
             onClick={() => openImg(2)}
-            className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow h-full"
+            className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow aspect-[16/9]"
           >
             <img src={images[2]} alt={`${label} 3`} className="h-full w-full object-cover" />
           </button>
         </div>
       </div>
+
+
       {/* mobile: hero on top, two side-by-side */}
       <div className="md:hidden grid grid-cols-2 gap-3">
         <button
@@ -282,16 +282,30 @@ const Engineering = () => {
       <div className="mt-24 space-y-24" ref={sliderRef}>
         {teams.map(team => (
           <section id={`team-${team.id}`} key={team.id} className="scroll-mt-20">
-            <div className="max-w-7xl mx-auto px-4">
-              <div className="grid md:grid-cols-12 gap-8 items-start">
-                {/* LEFT COLUMN (header + body) */}
+            <div className="max-w-7xl mx-auto px-4 mb-10">
+              <div className="grid md:grid-cols-12 md:grid-rows-[auto_1fr] items-start gap-8">
+                {/* row 1: header (left) */}
+                <h3 className="md:col-span-5 md:row-start-1 text-3xl font-bold font-header text-[#B66A3D] m-0">
+                  {team.label} Team
+                </h3>
+
+                {/* rows 1–2: gallery (right) */}
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6 }}
+                  className="md:col-span-7 md:row-span-2 md:row-start-1 self-start"
+                >
+                  <TeamGallery images={team.content.images} label={team.label} />
+                </motion.div>
+
+                {/* row 2: body (left) */}
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6 }}
-                  className="md:col-span-5 text-gray-300 space-y-3"
+                  className="md:col-span-5 md:row-start-2 text-gray-300 space-y-3"
                 >
-                  <h3 className="text-3xl font-bold font-header mb-8 text-[#B66A3D]">{team.label} Team</h3>
                   <p className="font-sans"><strong>What we're working on:</strong> {team.content.current}</p>
                   <p className="font-sans"><strong>Past work:</strong> {team.content.past}</p>
                   <div className="flex flex-wrap gap-2">
@@ -299,16 +313,6 @@ const Engineering = () => {
                       <span key={i} className="bg-white/10 text-white text-sm px-2 py-1 rounded">{s}</span>
                     ))}
                   </div>
-                </motion.div>
-
-                {/* RIGHT COLUMN (gallery aligns with header) */}
-                <motion.div
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6 }}
-                  className="md:col-span-7"
-                >
-                  <TeamGallery images={team.content.images} label={team.label} />
                 </motion.div>
               </div>
             </div>

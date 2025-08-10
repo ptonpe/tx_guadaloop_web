@@ -15,6 +15,17 @@ import karthik from "../gallery/karthik-headshot.jpg";
 import sarai from "../gallery/sarai-headshot.jpg";
 import tre from "../gallery/tre-headshot.jpg";
 import pranav from "../gallery/pranav-headshot.jpg";
+import aaron from "../gallery/aaron-headshot.jpg";
+import anneke from "../gallery/anneke-headshot.jpg";
+import diya from "../gallery/diya-headshot.jpg";
+import cooper from "../gallery/cooper-headshot.jpg";
+import pete from "../gallery/pete-headshot.jpg";
+import surabhi from "../gallery/surabhi-headshot.jpg";
+import terry from "../gallery/terry-headshot.jpg";
+import brennen from "../gallery/brennen-headshot.jpg";
+import kevin from "../gallery/kevin-headshot.jpg";
+
+
 
 const execTeam = [
   {
@@ -70,7 +81,7 @@ const engLeads = [
     title: "EM Systems Lead",
     major: "Electrical and Computer Engineering",
     year: "5th year master's",
-    img: "/team/jordan.png",
+    img: brennen,
     fun: "to be added",
     bio: "",
   },
@@ -95,21 +106,27 @@ const engLeads = [
   {
     name: "Kevin Huang",
     title: "Propulsion Lead",
-    img: "/team/jordan.png",
+    major: "Electrical and Computer Engineering",
+    year: "Sophomore",
+    img: kevin,
     fun: "to be added",
     bio: "",
   },
   {
-    name: "Pete Disanto",
+    name: "Peter DiSanto",
     title: "Embedded Systems Lead",
-    img: "/team/jordan.png",
+    major: "Electrical and Computer Engineering",
+    year: "Junior",
+    img: pete,
     fun: "to be added",
     bio: "",
   },
   {
     name: "Cooper Tomlin",
     title: "Structures Lead",
-    img: "/team/jordan.png",
+    major: "Mechanical Engineering",
+    year: "Junior",
+    img: cooper,
     fun: "to be added",
     bio: "",
   },
@@ -120,20 +137,26 @@ const engLeads2 = [
   {
     name: "Diya Shrawagi",
     title: "Electronics System Lead",
-    img: "/team/jordan.png",
+    major: "Electrical and Computer Engineering",
+    year: "Junior",
+    img: diya,
     fun: "to be added",
     bio: "",
   },
   {
     name: "Aaron You",
     title: "Power Electronics Lead",
-    img: "/team/jordan.png",
+    major: "Electrical and Computer Engineering Honors",
+    year: "Junior",
+    img: aaron,
     fun: "to be added",
     bio: "",
   },
   {
     name: "Druhinh Roy",
     title: "Power Electronics Lead",
+    major: "Electrical and Computer Engineering",
+    year: "Sophomore",
     img: "/team/jordan.png",
     fun: "to be added",
     bio: "",
@@ -142,14 +165,18 @@ const engLeads2 = [
   {
     name: "Anneke Anderson",
     title: "Mechanical System Lead",
-    img: "/team/jordan.png",
+    major: "Mechanical Engineering",
+    year: "Junior",
+    img: anneke,
     fun: "to be added",
     bio: "",
   },
   {
     name: "Terry Tian",
     title: "Track Lead",
-    img: "/team/jordan.png",
+    major: "Mechanical Engineering",
+    year: "Junior",
+    img: terry,
     fun: "to be added",
     bio: "",
   },
@@ -158,7 +185,7 @@ const engLeads2 = [
     title: "Track Lead",
     major: "Mechanical Engineering",
     year: "Sophomore",
-    img: "/team/jordan.png",
+    img: surabhi,
     fun: "to be added",
     bio: "",
   }
@@ -169,13 +196,17 @@ const bizLeads = [
   {
     name: "Tre Fischer",
     title: "Procurement Lead",
-    img: "/team/morgan.png",
+    major: "Economics",
+    year: "Senior",
+    img: "",
     fun: "to be added",
     bio: "",
   },
   {
     name: "Sarai Sepulveda",
     title: "Media Lead",
+    major: "English",
+    year: "Senior",
     img: sarai,
     fun: "to be added",
     bio: "",
@@ -183,6 +214,8 @@ const bizLeads = [
   {
     name: "Pranav Tonpe",
     title: "Analytics Lead",
+    major: "Computer Science",
+    year: "Junior",
     img: pranav,
     fun: "to be added",
     bio: "",
@@ -190,6 +223,8 @@ const bizLeads = [
   {
     name: "Isabella Del Prado",
     title: "Internal Dev Lead",
+    major: "Business",
+    year: "Junior",
     img: isabella,
     fun: "to be added",
     bio: "",
@@ -197,6 +232,8 @@ const bizLeads = [
   {
     name: "Karthik Pelleti",
     title: "Fundraising Lead",
+    major: "Finance and Math",
+    year: "Junior",
     img: karthik,
     fun: "to be added",
     bio: "",
