@@ -4,9 +4,11 @@ import diagram from "../pod_graphic_final.png";
 import structures1 from "../gallery/structures/structures1.jpg";
 import structures2 from "../gallery/structures/structures2.jpg";
 import structures3 from "../gallery/structures/structures3.jpg";
+import structures4 from "../gallery/structures/structures4.jpeg";
 import track1 from "../gallery/track/track1.jpeg";
 import track2 from "../gallery/track/track2.jpg";
 import track3 from "../gallery/track/track3.jpg";
+import track4 from "../gallery/track/track4.jpg";
 import dynamics1 from "../gallery/dynamics/dynamics1.jpg";
 import dynamics2 from "../gallery/dynamics/dynamics2.jpg";
 import dynamics3 from "../gallery/dynamics/dynamics3.jpg";
@@ -25,6 +27,7 @@ import embedded3 from "../gallery/embedded_systems/embedded3.jpg";
 
 
 
+
 const teams = [
   {
     id: 'structures',
@@ -39,6 +42,7 @@ const teams = [
         structures1,
         structures2,
         structures3,
+        structures4
       ]
     }
   },
@@ -55,6 +59,7 @@ const teams = [
         track1,
         track2,
         track3,
+        track4
       ]
     }
   },
@@ -143,16 +148,16 @@ const teams = [
 function TeamGallery({ images = [], label }: { images: string[]; label: string }) {
   const [ix, setIx] = useState(0);
   const [open, setOpen] = useState(false);
-  if (images.length === 0) return null;
+  if (!images.length) return null;
 
-  const openImg = (i: number) => {
-    setIx(i);
-    setOpen(true);
-  };
+  const openImg = (i: number) => { setIx(i); setOpen(true); };
+
+  // 👇 only Structures/Track use 4 images (and only if you actually passed 4)
+  const isQuad = (label === 'Structures' || label === 'Track') && images.length >= 4;
 
   return (
     <>
-      {/* desktop/tablet: big hero + two stacked */}
+      {/* desktop/tablet */}
       <div className="hidden md:grid md:grid-cols-12 gap-3 w-full items-center">
         {/* HERO */}
         <button
@@ -164,7 +169,7 @@ function TeamGallery({ images = [], label }: { images: string[]; label: string }
         </button>
 
         {/* STACKED */}
-        <div className="md:col-span-5 grid grid-rows-2 gap-3 self-start">
+        <div className={`md:col-span-5 grid ${isQuad ? 'grid-rows-3' : 'grid-rows-2'} gap-3 self-start`}>
           <button
             onClick={() => openImg(1)}
             className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow aspect-[16/9]"
@@ -177,11 +182,20 @@ function TeamGallery({ images = [], label }: { images: string[]; label: string }
           >
             <img src={images[2]} alt={`${label} 3`} className="h-full w-full object-cover" />
           </button>
+
+          {/* 👇 the extra pic for Structures/Track */}
+          {isQuad && (
+            <button
+              onClick={() => openImg(3)}
+              className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow aspect-[16/9]"
+            >
+              <img src={images[3]} alt={`${label} 4`} className="h-full w-full object-cover" />
+            </button>
+          )}
         </div>
       </div>
 
-
-      {/* mobile: hero on top, two side-by-side */}
+      {/* mobile */}
       <div className="md:hidden grid grid-cols-2 gap-3">
         <button
           onClick={() => openImg(0)}
@@ -189,18 +203,17 @@ function TeamGallery({ images = [], label }: { images: string[]; label: string }
         >
           <img src={images[0]} alt={`${label} hero`} className="h-full w-full object-cover" />
         </button>
-        <button
-          onClick={() => openImg(1)}
-          className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow"
-        >
+        <button onClick={() => openImg(1)} className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow">
           <img src={images[1]} alt={`${label} 2`} className="h-full w-full object-cover" />
         </button>
-        <button
-          onClick={() => openImg(2)}
-          className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow"
-        >
+        <button onClick={() => openImg(2)} className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow">
           <img src={images[2]} alt={`${label} 3`} className="h-full w-full object-cover" />
         </button>
+        {isQuad && (
+          <button onClick={() => openImg(3)} className="col-span-2 relative aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow">
+            <img src={images[3]} alt={`${label} 4`} className="h-full w-full object-cover" />
+          </button>
+        )}
       </div>
 
       <AnimatePresence>
@@ -224,6 +237,7 @@ function TeamGallery({ images = [], label }: { images: string[]; label: string }
     </>
   );
 }
+
 
 
 
