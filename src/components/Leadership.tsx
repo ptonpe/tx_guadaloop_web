@@ -1,39 +1,64 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { HyperloopTrack } from "./HyperloopTrack";
+import jack from "../gallery/jack-headshot.jpg";
+import carlos from "../gallery/carlos-headshot.jpg";
+import nishant from "../gallery/nishant-headshot.jpg";
+// import priya from "../gallery/priya-headshot.jpg";
+import janavi from "../gallery/janavi-headshot.jpg";
+import fatima from "../gallery/fatima-headshot.jpg";
+// import brennen from "../gallery/brennen-headshot.jpg";
+import neha from "../gallery/neha-headshot.jpg";
+import iris from "../gallery/iris-headshot.jpg";
+import isabella from "../gallery/isabella-headshot.jpg";
+import karthik from "../gallery/karthik-headshot.jpg";
+import sarai from "../gallery/sarai-headshot.jpg";
+import tre from "../gallery/tre-headshot.jpg";
+import pranav from "../gallery/pranav-headshot.jpg";
 
 const execTeam = [
   {
     name: "Jack Korzen",
     title: "President",
-    img: "/team/alex.png",
+    major: "Electrical and Computer Engineering",
+    year: "Junior",
+    img: jack,
     fun: "to be added",
     bio: "Mr. Prezzy",
   },
   {
     name: "Nishant Palasamudram",
     title: "Head of Engineering",
-    img: "/team/priya.png",
+    major: "Electrical and Computer Engineering",
+    year: "Junior",
+    img: nishant,
     fun: "to be added",
     bio: "Leads all engineering and technical innovation.",
   },
   {
     name: "Carlos Hinojosa",
     title: "Co-Head of Business",
-    img: "/team/priya.png",
+    major: "MIS and Entrepreneurship",
+    year: "Junior",
+    img: carlos,
     fun: "to be added",
     bio: "Leads all business and fundraising",
   },
   {
     name: "Janavi Kolpekwar",
     title: "Co-Head of Business",
-    img: "/team/priya.png",
+    major: "Statistics and Data Science",
+    year: "Senior",
+    img: janavi,
     fun: "to be added",
     bio: "Leads all business and fundraising",
   },
   {
     name: "Fatima Younus",
     title: "Head of Research",
-    img: "/team/priya.png",
+    major: "Electrical and Computer Engineering",
+    year: "Junior",
+    img: fatima,
     fun: "to be added",
     bio: "Leads all research and development",
   },
@@ -43,6 +68,8 @@ const engLeads = [
   {
     name: "Brennen Hong",
     title: "EM Systems Lead",
+    major: "Electrical and Computer Engineering",
+    year: "5th year master's",
     img: "/team/jordan.png",
     fun: "to be added",
     bio: "",
@@ -50,14 +77,18 @@ const engLeads = [
   {
     name: "Neha Ramachandran",
     title: "Levitation Lead",
-    img: "/team/jordan.png",
+    major: "Mechanical Engineering",
+    year: "Sophomore",
+    img: neha,
     fun: "to be added",
     bio: "",
   },
   {
     name: "Iris Nguyen",
     title: "Fluids Lead",
-    img: "/team/jordan.png",
+    major: "Mechanical Engineering",
+    year: "Sophomore",
+    img: iris,
     fun: "to be added",
     bio: "",
   },
@@ -68,7 +99,6 @@ const engLeads = [
     fun: "to be added",
     bio: "",
   },
-  
 ];
 
 const bizLeads = [
@@ -82,28 +112,28 @@ const bizLeads = [
   {
     name: "Sarai Sepulveda",
     title: "Media Lead",
-    img: "/team/morgan.png",
+    img: sarai,
     fun: "to be added",
     bio: "",
   },
   {
     name: "Pranav Tonpe",
     title: "Analytics Lead",
-    img: "/team/morgan.png",
+    img: pranav,
     fun: "to be added",
     bio: "",
   },
   {
     name: "Isabella Del Prado",
     title: "Internal Dev Lead",
-    img: "/team/morgan.png",
+    img: isabella,
     fun: "to be added",
     bio: "",
   },
   {
     name: "Karthik Pelleti",
     title: "Fundraising Lead",
-    img: "/team/morgan.png",
+    img: karthik,
     fun: "to be added",
     bio: "",
   },
@@ -126,86 +156,88 @@ function LeaderCard({ person }) {
           : "0 4px 12px rgba(0,0,0,0.2)",
       }}
       transition={{ type: "spring", stiffness: 260, damping: 24 }}
-      className="group bg-gradient-to-br from-[#182335]/60 to-[#2a211b]/60 rounded-xl overflow-hidden border border-[#6FB5E8]/20 w-72 h-[360px] cursor-pointer transition-all duration-200"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      className="
+        group relative overflow-hidden cursor-pointer transition-all duration-200
+        rounded-2xl border border-[#6FB5E8]/20 bg-gradient-to-b from-[#182335]/60 to-[#2a211b]/60
+        w-72 md:w-80 h-[440px]
+        flex flex-col
+      "
     >
       {/* Image Section */}
-      <div className="w-full h-[65%] overflow-hidden">
+      <div className="relative w-full flex-[0_0_75%] overflow-hidden">
         <img
           src={person.img}
           alt={person.name}
-          className="w-full h-full object-cover transition duration-300 group-hover:scale-105"
-          style={{ filter: hovered ? "brightness(0.85)" : "none" }}
+          className="w-full h-full object-cover transition duration-300 group-hover:scale-[1.03]"
+          style={{ filter: hovered ? "brightness(0.9)" : "none" }}
         />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-black/30" />
       </div>
 
       {/* Text Section */}
-      <div className="px-4 py-4 text-center">
-        <div className="text-white text-lg font-bold">{person.name}</div>
-        <div className="text-[#B66A3D] text-sm font-medium mt-1">{person.title}</div>
-        <div className="text-white/80 text-sm mt-2">{person.major}</div>
-        <div className="text-white/60 text-sm">{person.year}</div>
+      <div className="flex flex-col justify-end flex-[0_0_25%] px-4 py-3 gap-1 text-center">
+        <div className="text-white text-lg font-semibold leading-tight break-words">
+          {person.name}
+        </div>
+        <div className="text-[#B66A3D] text-sm font-medium">
+          {person.title}
+        </div>
+
+        <div className="h-px w-full bg-gradient-to-r from-white/10 via-white/5 to-transparent" />
+
+        <div className=" text-xs text-white/80 leading-snug">
+          {person.major ? (
+            <p className="truncate">{person.major}</p>
+          ) : null}
+          {person.year ? (
+            <p className="truncate">{person.year}</p>
+          ) : null}
+        </div>
       </div>
     </motion.a>
   );
 }
 
 
-// ==== TEAM SECTION WITH TRACK ====
-const Section = ({ title, people }) => {
-    return (
-      <section className="mb-24">
-        <h2 className="font-heading text-3xl text-white/90 mb-8 text-center tracking-wide">
-          {title}
-        </h2>
-        <div className="relative flex flex-wrap gap-12 justify-center items-center py-16">
-          {/* --- TRACK LINE --- */}
-          <svg
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-10 pointer-events-none z-0"
-            viewBox="0 0 1000 40"
-            preserveAspectRatio="none"
-            style={{ filter: 'drop-shadow(0 0 12px #6FB5E8cc)' }}
-          >
-            <defs>
-              <linearGradient id="tubeGradient" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#6FB5E8" />
-                <stop offset="100%" stopColor="#B66A3D" />
-              </linearGradient>
-            </defs>
-            <rect
-              x="40"
-              y="16"
-              width="920"
-              height="8"
-              rx="4"
-              fill="url(#tubeGradient)"
-              className="animate-pulse"
-              opacity={0.7}
-            />
-          </svg>
-          {/* --- PODS --- */}
-          {people.map((person, idx) => (
-            <LeaderCard
-              key={idx}
-              person={person}
-              // no active/onClick needed now!
-            />
-          ))}
-        </div>
-      </section>
-    );
-  };
-  
+const Section = ({ title, people, isFirst = false }) => {
+  return (
+    <section className={`mb-24 ${isFirst ? 'mt-16' : ''}`}>
+      <h2 className="font-heading text-3xl text-white/90 mb-8 text-center tracking-wide">
+        {title}
+      </h2>
+      <div className="relative flex flex-wrap gap-10 md:gap-12 justify-center items-start py-16">
+        <HyperloopTrack />
+        {people.map((person, idx) => (
+          <LeaderCard key={idx} person={person} />
+        ))}
+      </div>
+    </section>
+  );
+};
+
 export default function Leadership() {
   return (
-    <div className="bg-black min-h-screen py-20 px-4 font-heading">
-      <h1 className="text-5xl font-heading text-center mb-16 text-white tracking-tight">
-        Meet the Team
-      </h1>
-      <Section title="Executive Team" people={execTeam} />
+    <div className="relative bg-black min-h-screen py-20 px-4 font-heading">
+      {/* Background image with overlay */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10"
+        style={{
+          backgroundImage: "url('https://img.pikbest.com/wp/202405/twilight-the-future-of-transportation-hyperloop-concept-in-a-setting-3d-render_9836706.jpg!w700wp')"
+        }}
+      />
+      <div className="absolute inset-0 bg-black/80" />
+      
+      {/* Content */}
+      <div className="relative z-10">
+        <h1 className="text-5xl font-heading text-center mb-20 text-white tracking-tight">
+          Meet the Team
+        </h1>
+      <Section title="Executive Team" people={execTeam} isFirst={true} />
       <Section title="Engineering Leads" people={engLeads} />
       <Section title="Business Leads" people={bizLeads} />
+      </div>
     </div>
   );
 }

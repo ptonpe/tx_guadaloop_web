@@ -6,8 +6,10 @@ import {
   PiggyBank,
   PackageSearch,
   Sparkles,
+  BarChart3,
   ChevronRight,
 } from "lucide-react";
+import businessPic from "../gallery/business-background.jpg";
 
 const TEAMS = [
   {
@@ -18,9 +20,21 @@ const TEAMS = [
     bullets: [
       "Professional Development Events",
       "Project Management",
-      "Website Development",
-      "Analytics",
       "Competition Logistics",
+    ],
+    icon: BarChart3,
+    image: "/images/internal-showcase.png",
+  },
+  {
+    id: "analytics",
+    label: "Analytics",
+    blurb:
+      "Back up research efforts with data analysis and visualization focusing on pod financials and logisitics.",
+    bullets: [
+      "LLM Fine-Tuning",
+      "Website Development",
+      "Research Web Scraping",
+      "Model Dashboards",
     ],
     icon: Briefcase,
     image: "/images/internal-showcase.png",
@@ -93,22 +107,33 @@ export default function BusinessTeams() {
       onMouseLeave={() => setPaused(false)}
       aria-labelledby={`${id}-title`}
     >
+      {/* Background image with overlay */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
+        style={{
+          backgroundImage: `url(${businessPic})`
+        }}
+      />
+      <div className="absolute inset-0 bg-black/80" />
+      
       <GridBackdrop />
 
-      <div className="text-center mb-12">
-        <motion.h2
-          id={`${id}-title`}
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-semibold tracking-tight text-white font-heading"
-        >
-          Business Teams
-        </motion.h2>
-        <p className="text-white/70 mt-3 text-lg">
-          the strategy, media, and operations behind the pod.
-        </p>
-      </div>
+      {/* Content */}
+      <div className="relative z-10">
+        <div className="text-center mb-12">
+          <motion.h2
+            id={`${id}-title`}
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-4xl md:text-5xl font-semibold tracking-tight text-white font-heading"
+          >
+            Business Teams
+          </motion.h2>
+          <p className="text-white/70 mt-3 text-lg">
+            the strategy, media, and operations behind the pod.
+          </p>
+        </div>
 
       <nav
         className="mx-auto flex w-full max-w-3xl items-center justify-center gap-2 rounded-full bg-white/5 p-2 backdrop-blur"
@@ -183,6 +208,7 @@ export default function BusinessTeams() {
             </div>
           </motion.div>
         </AnimatePresence>
+      </div>
       </div>
     </section>
   );

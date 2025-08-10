@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import ParticlesCanvas from "./ParticlesCanvas";
 import bg_pic from "../../public/researchFront.jpg";
+import researchPic from "../gallery/IMG_8887_(1).jpg";
 
 const researchAreas = [
     {
@@ -35,7 +36,7 @@ const Research = () => {
             <section className="relative bg-black text-white font-heading overflow-hidden h-[80vh] flex items-center justify-center">
                 <div className="absolute inset-0 z-0">
                     <img
-                        src={bg_pic}
+                        src={researchPic}
                         alt="Research Background"
                         className="w-full h-full object-cover opacity-30 scale-110 translate-y-10"
                     />
