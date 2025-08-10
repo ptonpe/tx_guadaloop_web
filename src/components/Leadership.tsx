@@ -99,7 +99,71 @@ const engLeads = [
     fun: "to be added",
     bio: "",
   },
+  {
+    name: "Pete Disanto",
+    title: "Embedded Systems Lead",
+    img: "/team/jordan.png",
+    fun: "to be added",
+    bio: "",
+  },
+  {
+    name: "Cooper Tomlin",
+    title: "Structures Lead",
+    img: "/team/jordan.png",
+    fun: "to be added",
+    bio: "",
+  },
+  
 ];
+
+const engLeads2 = [
+  {
+    name: "Diya Shrawagi",
+    title: "Electronics System Lead",
+    img: "/team/jordan.png",
+    fun: "to be added",
+    bio: "",
+  },
+  {
+    name: "Aaron You",
+    title: "Power Electronics Lead",
+    img: "/team/jordan.png",
+    fun: "to be added",
+    bio: "",
+  },
+  {
+    name: "Druhinh Roy",
+    title: "Power Electronics Lead",
+    img: "/team/jordan.png",
+    fun: "to be added",
+    bio: "",
+  },
+  
+  {
+    name: "Anneke Anderson",
+    title: "Mechanical System Lead",
+    img: "/team/jordan.png",
+    fun: "to be added",
+    bio: "",
+  },
+  {
+    name: "Terry Tian",
+    title: "Track Lead",
+    img: "/team/jordan.png",
+    fun: "to be added",
+    bio: "",
+  },
+  {
+    name: "Surabhi Arun",
+    title: "Track Lead",
+    major: "Mechanical Engineering",
+    year: "Sophomore",
+    img: "/team/jordan.png",
+    fun: "to be added",
+    bio: "",
+  }
+  
+]
 
 const bizLeads = [
   {
@@ -236,6 +300,7 @@ export default function Leadership() {
         </h1>
       <Section title="Executive Team" people={execTeam} isFirst={true} />
       <Section title="Engineering Leads" people={engLeads} />
+      <Section title="" people={engLeads2} />
       <Section title="Business Leads" people={bizLeads} />
       </div>
     </div>

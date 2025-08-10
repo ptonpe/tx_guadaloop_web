@@ -1,7 +1,6 @@
 import React, { useEffect, useId, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Briefcase,
   Camera,
   PiggyBank,
   PackageSearch,
@@ -36,7 +35,7 @@ const TEAMS = [
       "Research Web Scraping",
       "Model Dashboards",
     ],
-    icon: Briefcase,
+    icon: BarChart3,
     image: "/images/internal-showcase.png",
   },
   {

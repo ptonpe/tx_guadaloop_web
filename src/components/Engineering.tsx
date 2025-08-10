@@ -1,6 +1,29 @@
 import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import diagram from "../pod_graphic_final.png";
+import structures1 from "../gallery/structures/structures1.jpg";
+import structures2 from "../gallery/structures/structures2.jpg";
+import structures3 from "../gallery/structures/structures3.jpg";
+import track1 from "../gallery/track/track1.jpeg";
+import track2 from "../gallery/track/track2.jpg";
+import track3 from "../gallery/track/track3.jpg";
+import dynamics1 from "../gallery/dynamics/dynamics1.jpg";
+import dynamics2 from "../gallery/dynamics/dynamics2.jpg";
+import dynamics3 from "../gallery/dynamics/dynamics3.jpg";
+import levitation1 from "../gallery/levitation/levitation1.jpg";
+import levitation2 from "../gallery/levitation/levitation2.jpg";
+import levitation3 from "../gallery/levitation/levitation3.jpg";
+import propulsion1 from "../gallery/propulsion/propulsion1.jpg";
+import propulsion2 from "../gallery/propulsion/propulsion2.jpg";
+import propulsion3 from "../gallery/propulsion/propulsion3.jpg";
+import power1 from "../gallery/power_electronics/electronics1.jpg";
+import power2 from "../gallery/power_electronics/electronics2.jpg";
+import power3 from "../gallery/power_electronics/electronics3.jpg";
+import embedded1 from "../gallery/embedded_systems/embedded1.jpg";
+import embedded2 from "../gallery/embedded_systems/embedded2.jpg";
+import embedded3 from "../gallery/embedded_systems/embedded3.jpg";
+
+
 
 const teams = [
   {
@@ -12,7 +35,11 @@ const teams = [
     content: {
       current: 'TBD',
       past: 'TBD',
-      images: [diagram]
+      images: [
+        structures1,
+        structures2,
+        structures3,
+      ]
     }
   },
   {
@@ -24,7 +51,11 @@ const teams = [
     content: {
       current: 'TBD',
       past: 'TBD',
-      images: [diagram]
+      images: [
+        track1,
+        track2,
+        track3,
+      ]
     }
   },
   {
@@ -36,7 +67,11 @@ const teams = [
     content: {
       current: 'TBD',
       past: 'TBD',
-      images: [diagram]
+      images: [
+        dynamics1,
+        dynamics2,
+        dynamics3,
+      ]
     }
   },
   {
@@ -48,19 +83,27 @@ const teams = [
     content: {
       current: 'TBD',
       past: 'TBD',
-      images: [diagram]
+      images: [
+        levitation1,
+        levitation2,
+        levitation3,
+      ]
     }
   },
   {
     id: 'propulsion',
     label: 'Propulsion',
-    description: 'Non-mechanical force to propel the pod—like an engine.',
+    description: 'Non-mechanical force to propel the pod, like an engine.',
     skills: ['Electromagnetics', 'ANSYS', 'Circuit theory'],
     position: { top: '18%', left: '80%' },
     content: {
       current: 'TBD',
       past: 'TBD',
-      images: [diagram]
+      images: [
+        propulsion1,
+        propulsion2,
+        propulsion3,
+      ]
     }
   },
   {
@@ -72,7 +115,11 @@ const teams = [
     content: {
       current: 'TBD',
       past: 'TBD',
-      images: [diagram]
+      images: [
+        power1,
+        power2,
+        power3,
+      ]
     }
   },
   {
@@ -82,12 +129,103 @@ const teams = [
     skills: ['Embedded', 'Signal Processing', 'Wiring', 'UI/UX'],
     position: { top: '30%', left: '67%' },
     content: {
-      current: 'TBD',
-      past: 'TBD',
-      images: [diagram]
+      current: 'Custom hub unit design, wireless communication, real-time GUI',
+      past: 'FSM, CAN, Sensor Calibration',
+      images: [
+        embedded1,
+        embedded2,
+        embedded3,
+      ]
     }
   }
 ];
+
+function TeamGallery({ images = [], label }: { images: string[]; label: string }) {
+  const [ix, setIx] = useState(0);
+  const [open, setOpen] = useState(false);
+  if (images.length === 0) return null;
+
+  const openImg = (i: number) => {
+    setIx(i);
+    setOpen(true);
+  };
+
+  return (
+    <>
+      {/* desktop/tablet: big hero + two stacked */}
+      <div className="hidden md:grid md:grid-cols-12 gap-3 w-full">
+        {/* HERO left, centered vertically */}
+        <button
+          onClick={() => openImg(0)}
+          className="md:col-span-7 place-self-center relative w-full overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow"
+        >
+          <div className="aspect-[16/9] w-full">
+            <img src={images[0]} alt={`${label} hero`} className="h-full w-full object-cover" />
+          </div>
+          <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 rounded-xl" />
+        </button>
+
+        {/* two stacked thumbs, equal height */}
+        <div className="md:col-span-5 grid grid-rows-2 gap-3 min-h-full">
+          <button
+            onClick={() => openImg(1)}
+            className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow h-full"
+          >
+            <img src={images[1]} alt={`${label} 2`} className="h-full w-full object-cover" />
+          </button>
+          <button
+            onClick={() => openImg(2)}
+            className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow h-full"
+          >
+            <img src={images[2]} alt={`${label} 3`} className="h-full w-full object-cover" />
+          </button>
+        </div>
+      </div>
+      {/* mobile: hero on top, two side-by-side */}
+      <div className="md:hidden grid grid-cols-2 gap-3">
+        <button
+          onClick={() => openImg(0)}
+          className="col-span-2 relative aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow"
+        >
+          <img src={images[0]} alt={`${label} hero`} className="h-full w-full object-cover" />
+        </button>
+        <button
+          onClick={() => openImg(1)}
+          className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow"
+        >
+          <img src={images[1]} alt={`${label} 2`} className="h-full w-full object-cover" />
+        </button>
+        <button
+          onClick={() => openImg(2)}
+          className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow"
+        >
+          <img src={images[2]} alt={`${label} 3`} className="h-full w-full object-cover" />
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
+          >
+            <motion.img
+              src={images[ix]}
+              alt={`${label} enlarged`}
+              className="max-h-[85vh] max-w-[90vw] rounded-xl border border-white/10 shadow-2xl object-contain"
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.98, opacity: 0 }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+
 
 const Engineering = () => {
   const [active, setActive] = useState(null);
@@ -140,47 +278,41 @@ const Engineering = () => {
         )}
       </div>
 
-      
+
       <div className="mt-24 space-y-24" ref={sliderRef}>
         {teams.map(team => (
           <section id={`team-${team.id}`} key={team.id} className="scroll-mt-20">
-            <div className="max-w-6xl mx-auto px-4">
-              <h3 className="text-3xl font-bold mb-4">{team.label} Team</h3>
-              <div className="grid md: grid-cols-2 gap-8 items-center">
+            <div className="max-w-7xl mx-auto px-4">
+              <div className="grid md:grid-cols-12 gap-8 items-start">
+                {/* LEFT COLUMN (header + body) */}
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6 }}
-                  className="text-gray-300 space-y-4"
+                  className="md:col-span-5 text-gray-300 space-y-3"
                 >
-                  <p className='font-sans'><strong>What We're Working On:</strong> {team.content.current}</p>
-                  <p className='font-sans'><strong>Past Work:</strong> {team.content.past}</p>
+                  <h3 className="text-3xl font-bold font-header mb-8 text-[#B66A3D]">{team.label} Team</h3>
+                  <p className="font-sans"><strong>What we're working on:</strong> {team.content.current}</p>
+                  <p className="font-sans"><strong>Past work:</strong> {team.content.past}</p>
                   <div className="flex flex-wrap gap-2">
-                    {team.skills.map((skill, i) => (
-                      <span key={i} className="bg-white/10 text-white text-sm px-2 py-1 rounded">
-                        {skill}
-                      </span>
+                    {team.skills.map((s, i) => (
+                      <span key={i} className="bg-white/10 text-white text-sm px-2 py-1 rounded">{s}</span>
                     ))}
                   </div>
                 </motion.div>
 
+                {/* RIGHT COLUMN (gallery aligns with header) */}
                 <motion.div
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6 }}
-                  className="flex gap-4 overflow-x-auto"
+                  className="md:col-span-7"
                 >
-                  {team.content.images.map((img, i) => (
-                    <img
-                      key={i}
-                      src={img}
-                      alt={`${team.label} image ${i + 1}`}
-                      className="rounded-lg h-60 object-cover shadow-md"
-                    />
-                  ))}
+                  <TeamGallery images={team.content.images} label={team.label} />
                 </motion.div>
               </div>
             </div>
+
           </section>
         ))}
       </div>
