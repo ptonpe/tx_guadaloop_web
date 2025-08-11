@@ -50,11 +50,11 @@ const teams = [
     id: 'track',
     label: 'Track',
     description: 'Responsible for designing, manufacturing and maintenance of our custom track.',
-    skills: ['Mechanical design', 'FEA', 'Manufacturing'],
+    skills: ['Solidworks', 'CAD', 'FEA', 'Manufacuring', 'Machining', 'GD&T'],
     position: { top: '65%', left: '60%' },
     content: {
-      current: 'TBD',
-      past: 'TBD',
+      current: 'Finalizing track manufacturing, new design for potential turning and lane switching of track',
+      past: 'Completed the track design with vibration dampening feature and leveling system, partially finished procurement',
       images: [
         track1,
         track2,
