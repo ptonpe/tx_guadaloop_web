@@ -1,106 +1,176 @@
-import React from "react";
-import { motion } from "framer-motion";
-import ParticlesCanvas from "./ParticlesCanvas";
-import bg_pic from "../../public/researchFront.jpg";
-import researchPic from "../gallery/IMG_8887_(1).jpg";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
-const researchAreas = [
-    {
-        title: "What does the research team do?",
-        description:
-            "Developing research about the Hyperloop to determine the applicability/sustainability of the Hyperloop in society. The Research Team acts as a bridge between Engineering and Business Teams, focusing on the reality of Hyperloop implementation both in terms of future use cases and major limitations/barriers.",
-        angle: 300,
-    },
-    {
-        title: "Our Main Responsibilities",
-        description: (
-            <ul className="list-disc pl-5 text-xs text-white/80 space-y-1">
-                <li>Develop Research to compete in EHW/Hyperloop Global</li>
-                <li>Publish Research about Hyperloop</li>
-                <li>Creating innovative ideas for the Hyperloop</li>
-                <li>Learn how hyperloop can be applied in the real world</li>
-            </ul>
-        ),
-        angle: 230,
-    },
-    {
-        title: "Skills",
-        description: "Technical Writing, Conducting Market Research, Presenting",
-        angle: 120,
-    },
+import researchHero from "../gallery/IMG_8887_(1).jpg";
+
+import sustainPoster from "../gallery/sustainPoster.png";
+import vrBoard from "../gallery/vrBoard.png";
+import fullHall from "../gallery/fullHall.png";
+import guadHall from "../gallery/3DHall.png";
+import vrGraph from "../gallery/vrGraph.png";
+import podSpecs from "../gallery/podSpecs.png";
+
+type Tile = {
+    src: string;
+    alt: string;
+    cls?: string;      // styles for the inner tile (img/button)
+    wrapCls?: string;  // styles for the grid cell (col/row spans)
+  };
+  const tiles: Tile[] = [
+    { src: sustainPoster, alt: "Sustainability in the Texas Triangle (poster)", cls: "md:col-span-3 md:row-span-3" },
+    { src: vrGraph, alt: "Pre vs Post VR Survey Results", cls: "md:col-span-3" },
+    { src: guadHall, alt: "VR render — glowing G sculpture", cls: "md:col-span-3" },
+    { src: fullHall, alt: "VR render — gallery hall", cls: "md:col-span-3" },
+    { src: vrBoard, alt: "Project Hyperloop VR (poster)", cls: "md:col-span-6 md:row-span-3" },
+    { src: podSpecs, alt: "VR render — info wall", cls: "md:col-span-3" },
 ];
 
-const Research = () => {
+function TileButton({ t, onOpen }: { t: Tile; onOpen: () => void }) {
     return (
-        <>
-            <section className="relative bg-black text-white font-heading overflow-hidden h-[80vh] flex items-center justify-center">
-                <div className="absolute inset-0 z-0">
-                    <img
-                        src={researchPic}
-                        alt="Research Background"
-                        className="w-full h-full object-cover opacity-30 scale-110 translate-y-10"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-black/80 to-black/30" />
-                </div>
+      <button
+        onClick={onOpen}
+        className={`group relative isolate overflow-hidden rounded-xl border border-white/10 bg-white/5 shadow-sm ${t.cls}`}
+      >
+        {/* small internal padding prevents visual collision */}
+        <div className="h-full w-full p-1">
+          <img
+            src={t.src}
+            alt={t.alt}
+            loading="lazy"
+            className="block h-full w-full rounded-lg object-cover
+                       transition-transform duration-400 ease-out
+                       group-hover:scale-[1.005] group-hover:brightness-105"
+          />
+        </div>
+        <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 rounded-xl" />
+      </button>
+    );
+  }
+  
 
-                <div className="relative z-10 text-center px-6">
+
+export default function Research() {
+    const [openIx, setOpenIx] = useState<number | null>(null);
+
+    return (
+        <section className="bg-black text-white font-heading">
+            {/* ===== Hero ===== */}
+            <div className="relative h-[70vh] w-full overflow-hidden">
+                <img src={researchHero} alt="research hero" className="absolute inset-0 h-full w-full object-cover opacity-35" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/70 to-black/30" />
+                <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
                     <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1 }}
-                        className="text-5xl font-semibold"
+                        className="text-5xl md:text-6xl font-semibold tracking-tight"
                     >
                         Research
                     </motion.h1>
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.4 }}
-                        className="text-gray-300 text-lg max-w-2xl mx-auto mt-4"
-                    >
-                        The Bridge between Engineering and Business
-                    </motion.p>
+
                 </div>
-            </section>
+            </div>
 
-            {/* Orbit Module Section */}
-            <section className="relative bg-black text-white font-heading overflow-hidden py-32">
-                <ParticlesCanvas />
+            {/* ===== Body ===== */}
+            <div className="max-w-7xl mx-auto px-4 md:px-6 py-16">
+                <div className="grid md:grid-cols-12 gap-10 items-start">
+                    <div className="md:col-span-5 space-y-10">
+                        <div className="space-y-3">
+                            <h3 className="text-2xl font-semibold text-[#B66A3D]">What we do</h3>
+                            <p className="text-white/80">
+                                We bridge engineering and business with evidence: sustainability studies, VR-based public outreach,
+                                and quantitative evaluation. our goal is to answer <em>where</em> hyperloop works, <em>why</em> it works,
+                                and <em>how</em> to prove it.
+                            </p>
+                        </div>
 
-                <div className="relative flex items-center justify-center z-10">
-                    <div className="relative w-[30rem] h-[30rem] rounded-full border border-white/10">
-                        {researchAreas.map((area, i) => {
-                            const angle = (area.angle * Math.PI) / 180;
-                            const radius = 200;
-                            const x = Math.cos(angle) * radius + 240;
-                            const y = Math.sin(angle) * radius + 240;
-                            const xOffset = area.title.includes("Responsibilities") ? -200 : 0;
+                        <div className="space-y-4">
+                            <h4 className="text-xl font-semibold text-[#6FB5E8]">Sustainability focus</h4>
+                            <ul className="list-disc pl-5 text-white/80 space-y-1">
+                                <li>Texas Triangle corridor analysis (DFW–HOU–SAT–AUS)</li>
+                                <li>environment, economy, equity model (lifecycle + demand)</li>
+                                <li>freight/hybrid use-case exploration and corridor selection</li>
+                            </ul>
+                            <div className="grid grid-cols-3 gap-3">
+                                <div className="rounded-lg bg-white/5 border border-white/10 p-3">
+                                    <div className="text-lg font-bold">3 pillars</div>
+                                    <div className="text-xs text-white/60">env • econ • fin</div>
+                                </div>
+                                <div className="rounded-lg bg-white/5 border border-white/10 p-3">
+                                    <div className="text-lg font-bold">4 cities</div>
+                                    <div className="text-xs text-white/60">Texas megaregion</div>
+                                </div>
+                                <div className="rounded-lg bg-white/5 border border-white/10 p-3">
+                                    <div className="text-lg font-bold">multi-modal</div>
+                                    <div className="text-xs text-white/60">freight + passenger</div>
+                                </div>
+                            </div>
+                        </div>
 
-                            return (
-                                <motion.div
-                                    key={i}
-                                    initial={{ opacity: 0, scale: 0.6 }}
-                                    whileInView={{ opacity: 1, scale: 1 }}
-                                    transition={{ delay: i * 0.1 }}
-                                    className="absolute w-56 p-4 bg-zinc-900/80 border border-white/10 backdrop-blur-md text-sm rounded-lg shadow-lg hover:shadow-white/10 hover:scale-105 transition-all"
-                                    style={{ left: `${x + xOffset}px`, top: `${y}px` }}
-                                >
-                                    <h3 className="font-semibold text-white/90 mb-1">
-                                        {area.title}
-                                    </h3>
-                                    <div className="text-gray-400 text-xs leading-relaxed">
-                                        {area.description}
-                                    </div>
-                                </motion.div>
-                            );
-                        })}
+                        <div className="space-y-4">
+                            <h4 className="text-xl font-semibold text-[#6FB5E8]">VR perception study</h4>
+                            <p className="text-white/80">
+                                immersive VR moved the needle across all 8 metrics (safety → learn). participants reported higher
+                                willingness to ride and better understanding of mechanisms.
+                            </p>
+                            <div className="grid grid-cols-3 gap-3">
+                                <div className="rounded-lg bg-white/5 border border-white/10 p-3">
+                                    <div className="text-lg font-bold">+0.7–1.1</div>
+                                    <div className="text-xs text-white/60">mean Likert gain</div>
+                                </div>
+                                <div className="rounded-lg bg-white/5 border border-white/10 p-3">
+                                    <div className="text-lg font-bold">8</div>
+                                    <div className="text-xs text-white/60">perception metrics</div>
+                                </div>
+                                <div className="rounded-lg bg-white/5 border border-white/10 p-3">
+                                    <div className="text-lg font-bold">n=100</div>
+                                    <div className="text-xs text-white/60">participants</div>
+                                </div>
+                            </div>
+                        </div>
 
-                        <div className="absolute top-1/2 left-1/2 w-28 h-28 bg-gradient-to-br from-[#6FB5E8] to-[#B66A3D] rounded-full -translate-x-1/2 -translate-y-1/2 animate-pulse shadow-xl shadow-[#6FB5E8]/20" />
+                        <div className="space-y-2">
+                            <h4 className="text-lg font-semibold text-white/90">What’s next</h4>
+                            <ul className="list-disc pl-5 text-white/80 space-y-1">
+                                <li>corridor-level emissions + cost bands</li>
+                                <li>VR follow-ups at 30/90 days (durability)</li>
+                                <li>open dataset + methods for reproducibility</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    {/* Right: media wall (no carousel) */}
+                    <div className="md:col-span-7">
+                        <div className="min-w-0 grid grid-cols-6 gap-4 auto-rows-[7rem] md:auto-rows-[9rem]">
+                            {tiles.map((t, i) => (
+                                <TileButton key={i} t={t} onOpen={() => setOpenIx(i)} />
+                            ))}
+                        </div>
+
                     </div>
                 </div>
-            </section>
-        </>
-    );
-};
+            </div>
 
-export default Research;
+            {/* Lightbox */}
+            <AnimatePresence>
+                {openIx !== null && (
+                    <motion.div
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={() => setOpenIx(null)}
+                    >
+                        <motion.img
+                            src={tiles[openIx].src}
+                            alt={tiles[openIx].alt}
+                            className="max-h-[90vh] max-w-[92vw] rounded-xl border border-white/10 shadow-2xl object-contain"
+                            initial={{ scale: 0.97, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.98, opacity: 0 }}
+                        />
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </section>
+    );
+}
