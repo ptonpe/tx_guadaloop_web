@@ -137,10 +137,10 @@ export default function Press() {
         </div>
       </div>
 
-      
-
-      {/* PRESS GRID */}
-      <div className="site__wrapper">
+      {/* Content section with black background */}
+      <div className="bg-black">
+        {/* PRESS GRID */}
+        <div className="site__wrapper">
         {cards.map((c, i) => (
           <div className="grid" key={i}>
             <div className="card">
@@ -162,13 +162,14 @@ export default function Press() {
             </div>
           </div>
         ))}
+        </div>
       </div>
 
       {/* NAV (season two stub) */}
-      <nav className="navtwo" aria-label="carousel-controls">
+      {/* <nav className="navtwo" aria-label="carousel-controls">
         <i className="btn prevtwo" data-icon="arrow-back-outline"></i>
         <i className="btn nexttwo" data-icon="arrow-forward-outline"></i>
-      </nav>
+      </nav> */}
 
       {/* INLINE CSS (flattened so it’s valid in plain CSS) */}
       <style>{css}</style>
@@ -186,7 +187,7 @@ const cards = [
   },
   {
     img: press11,
-    href: "#0",
+    href: "https://thedailytexan.com/2017/09/01/ut-engineering-team-earns-hyperloop-innovation-award/",
     title: '"UT Engineering Team earns Hyperloop Innovation Award"',
     source: "The Daily Texan",
   },
@@ -231,13 +232,13 @@ const cards = [
   },
   {
     img: press1,
-    href: "#0",
+    href: "https://www.kxan.com/news/texas-considered-for-hyperloop-route-as-austin-team-wins-spacex-innovation-award/",
     title: '"TEXAS HYPERLOOP ROUTE REVEALED"',
-    source: "The Austin Inno Beat",
+    source: "KXAN",
   },
   {
     img: press10,
-    href: "#0",
+    href: "https://thedailytexan.com/2016/05/06/student-entrepreneurs-pitch-startups-to-austin-investors/",
     title: '"STUDENT ENTREPRENEURS PITCH STARTUPS TO AUSTIN INVESTORS"',
     source: "The Daily Texan",
   },
@@ -249,26 +250,20 @@ const cards = [
   },
   {
     img: press8,
-    href: "#0",
+    href: "https://www.khou.com/article/news/local/texas/will-texas-see-a-hyperloop/285-458451123",
     title: '"WILL TEXAS SEE A HYPERLOOP?"',
     source: "KHOU Austin",
   },
   {
-    img: press13,
-    href: "#0",
-    title: '"IS THE NEXT ELON MUSK A WOMAN FROM TEXAS?"',
-    source: "Herdacity",
-  },
-  {
     img: press14,
-    href: "#0",
+    href: "https://www.youtube.com/watch?v=O4B9kwhAMec",
     title:
       '"UT ENTREPRENEURS OF TODAY SHOWCASE IDEAS OF TOMORROW AT SXSW"',
     source: "TWCNews",
   },
   {
     img: press12,
-    href: "#0",
+    href: "https://www.statesman.com/story/news/2016/10/10/wear-ut-students-get-loopy-in-answer-to-musks-tubular-idea/9981101007/",
     title:
       '"WEAR: UT STUDENTS GET LOOPY IN ANSWER TO MUSK\'S TUBULAR IDEA"',
     source: "The Statesman",
@@ -312,7 +307,7 @@ img { height:auto; max-width:100%; }
 a { color:#a54b01; text-decoration:none; }
 a:hover { text-decoration:underline; }
 
-.site__wrapper { max-width:1000px; margin:0 auto; overflow:hidden; padding-top:1.5em; }
+.site__wrapper { max-width:1000px; margin:0 auto; overflow:hidden; padding-top:1.5em; background-color: black; }
 .site__info { clear:both; display:block; font-variant:small-caps; letter-spacing:2px; padding:1.5em 0; text-align:center; }
 
 .grid { float:none; background-color:#161B22; width:100%; padding-left:.2em; padding-right:.2em; padding-bottom:.4em; }
