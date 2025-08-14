@@ -7,7 +7,6 @@ import nishant from "../gallery/nishant-headshot.jpg";
 // import priya from "../gallery/priya-headshot.jpg";
 import janavi from "../gallery/janavi-headshot.jpg";
 import fatima from "../gallery/fatima-headshot.jpg";
-// import brennen from "../gallery/brennen-headshot.jpg";
 import neha from "../gallery/neha-headshot.jpg";
 import iris from "../gallery/iris-headshot.jpg";
 import isabella from "../gallery/isabella-headshot.jpg";
@@ -24,8 +23,7 @@ import surabhi from "../gallery/surabhi-headshot.jpg";
 import terry from "../gallery/terry-headshot.jpg";
 import brennen from "../gallery/brennen-headshot.jpg";
 import kevin from "../gallery/kevin-headshot.jpg";
-
-
+import druhinh from "../gallery/druhinh-headshot.jpg";
 
 const execTeam = [
   {
@@ -50,7 +48,7 @@ const execTeam = [
     name: "Carlos Hinojosa",
     title: "Co-Head of Business",
     major: "MIS and Entrepreneurship",
-    year: "Junior",
+    year: "Senior",
     img: carlos,
     fun: "to be added",
     bio: "Leads all business and fundraising",
@@ -157,7 +155,7 @@ const engLeads2 = [
     title: "Power Electronics Lead",
     major: "Electrical and Computer Engineering",
     year: "Sophomore",
-    img: "/team/jordan.png",
+    img: druhinh,
     fun: "to be added",
     bio: "",
   },

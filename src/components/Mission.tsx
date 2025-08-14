@@ -25,6 +25,8 @@ import mckinsey from "../logos/mckinsey-logo.png";
 import magicLeap from "../logos/magic-leap-logo.png";
 import ibm from "../logos/ibm-logo.png";
 import caterpillar from "../logos/caterpillar-logo.png";
+import siemens from "../logos/siemens-logo.png";
+import jpmc from "../logos/jpmc-logo.webp";
 
 const companies = [
   { name: "Glovo", img: glovo },
@@ -49,6 +51,8 @@ const companies = [
   { name: "Magic Leap", img: magicLeap },
   { name: "IBM", img: ibm },
   { name: "Caterpillar", img: caterpillar },
+  { name: "Siemens", img: siemens },
+  { name: "JPMC", img: jpmc},
 ];
 
 
@@ -118,7 +122,20 @@ const Mission = () => {
           Innovating transportation with prototype hyperloop technology. Join us in revolutionizing how we move goods and people.
         </motion.p>
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {["Innovation", "Sustainability", "Education"].map((item, idx) => (
+          {[
+            { 
+              title: "Innovation", 
+              description: "Fusing vision and engineering to propel hyperloop technology forward."
+            },
+            { 
+              title: "Sustainability", 
+              description: "Zero emissions, maximum speed, transport without compromise."
+            },
+            { 
+              title: "Education", 
+              description: "Empowering the next generation of engineers through hands-on experience and collaborative learning"
+            }
+          ].map((item, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 20 }}
@@ -126,8 +143,8 @@ const Mission = () => {
               transition={{ delay: idx * 0.2, duration: 0.6 }}
               className="bg-[#111] p-6 rounded-xl shadow hover:shadow-lg transition"
             >
-              <h3 className="text-xl font-semibold mb-2">{item}</h3>
-              <p className="text-gray-400">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat.</p>
+              <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
+              <p className="text-gray-400">{item.description}</p>
             </motion.div>
           ))}
         </div>

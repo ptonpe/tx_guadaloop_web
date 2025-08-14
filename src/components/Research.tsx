@@ -93,15 +93,15 @@ export default function Research() {
                             <div className="grid grid-cols-3 gap-3">
                                 <div className="rounded-lg bg-white/5 border border-white/10 p-3">
                                     <div className="text-lg font-bold">3 pillars</div>
-                                    <div className="text-xs text-white/60">env • econ • fin</div>
+                                    <div className="text-xs text-white/60">Env • Econ • Fin</div>
                                 </div>
                                 <div className="rounded-lg bg-white/5 border border-white/10 p-3">
                                     <div className="text-lg font-bold">4 cities</div>
                                     <div className="text-xs text-white/60">Texas megaregion</div>
                                 </div>
                                 <div className="rounded-lg bg-white/5 border border-white/10 p-3">
-                                    <div className="text-lg font-bold">multi-modal</div>
-                                    <div className="text-xs text-white/60">freight + passenger</div>
+                                    <div className="text-lg font-bold">Multi-modal</div>
+                                    <div className="text-xs text-white/60">Freight + passenger</div>
                                 </div>
                             </div>
                         </div>
@@ -109,7 +109,7 @@ export default function Research() {
                         <div className="space-y-4">
                             <h4 className="text-xl font-semibold text-[#6FB5E8]">VR perception study</h4>
                             <p className="text-white/80">
-                                immersive VR moved the needle across all 8 metrics (safety → learn). participants reported higher
+                                Immersive VR moved the needle across all 8 metrics (safety → learn). participants reported higher
                                 willingness to ride and better understanding of mechanisms.
                             </p>
                             <div className="grid grid-cols-3 gap-3">

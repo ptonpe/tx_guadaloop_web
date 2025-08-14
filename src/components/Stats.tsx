@@ -1,5 +1,6 @@
 
 import React from 'react';
+import timeline from "../gallery/guadaloop-timeline.png";
 
 const Stats = () => {
   return (
@@ -9,17 +10,14 @@ const Stats = () => {
         <div className="absolute inset-0 bg-black/60" />
       </div>
       <div className="container mx-auto px-4 z-10">
-        <div className="grid md:grid-cols-3 gap-12">
-          {[
-            { number: "80+", label: "Members" },
-            { number: "$40K+", label: "Fundraised" },
-            { number: "15+", label: "Research Papers" },
-          ].map((stat, index) => (
-            <div key={index} className="text-center bg-black/30 backdrop-blur-sm p-10 rounded-lg border border-white/10">
-              <div className="text-5xl md:text-6xl font-bold text-[#1EAEDB] mb-4">{stat.number}</div>
-              <div className="text-xl text-white">{stat.label}</div>
-            </div>
-          ))}
+        <div className="flex justify-center">
+          <div className="bg-black/30 backdrop-blur-sm p-1 rounded-lg border border-white/10 max-w-4xl">
+            <img 
+              src={timeline} 
+              alt="Guadaloop Timeline" 
+              className="w-full h-auto rounded-lg"
+            />
+          </div>
         </div>
       </div>
     </section>
