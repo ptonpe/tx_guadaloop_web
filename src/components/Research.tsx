@@ -22,7 +22,7 @@ type Tile = {
     { src: guadHall, alt: "VR render — glowing G sculpture", cls: "md:col-span-3" },
     { src: fullHall, alt: "VR render — gallery hall", cls: "md:col-span-3" },
     { src: vrBoard, alt: "Project Hyperloop VR (poster)", cls: "md:col-span-6 md:row-span-3" },
-    { src: podSpecs, alt: "VR render — info wall", cls: "md:col-span-3" },
+    { src: podSpecs, alt: "VR render — info wall", cls: "md:col-span-5 md:row-span-2" },
 ];
 
 function TileButton({ t, onOpen }: { t: Tile; onOpen: () => void }) {
@@ -78,7 +78,7 @@ export default function Research() {
                             <h3 className="text-2xl font-semibold text-[#B66A3D]">What we do</h3>
                             <p className="text-white/80">
                                 We bridge engineering and business with evidence: sustainability studies, VR-based public outreach,
-                                and quantitative evaluation. our goal is to answer <em>where</em> hyperloop works, <em>why</em> it works,
+                                and quantitative evaluation. Our goal is to answer <em>where</em> hyperloop works, <em>why</em> it works,
                                 and <em>how</em> to prove it.
                             </p>
                         </div>

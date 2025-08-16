@@ -83,11 +83,11 @@ const teams = [
     id: 'levitation',
     label: 'Levitation',
     description: 'Contactless, energy-efficient guidance of the pod along the track.',
-    skills: ['Electromagnetics', 'Modeling', 'ANSYS', 'Sensors'],
+    skills: ['Electromagnetism', 'PID', 'CAD', 'Control systems', 'EM Simulation', 'Steel manufacturing'],
     position: { top: '48%', left: '67%' },
     content: {
-      current: 'TBD',
-      past: 'TBD',
+      current: '2 yoke magnetic levitation, PID research, EM Simulations',
+      past: 'Single Yoke Levitation, Digital Twin of Four Yoke Simulation',
       images: [
         levitation1,
         levitation2,
@@ -99,11 +99,11 @@ const teams = [
     id: 'propulsion',
     label: 'Propulsion',
     description: 'Non-mechanical force to propel the pod, like an engine.',
-    skills: ['Electromagnetics', 'ANSYS', 'Circuit theory'],
+    skills: ['Electromechanics', 'CAD', 'EM Simulation', 'Contactless traction', 'PCB Design', 'High Power AC'],
     position: { top: '18%', left: '80%' },
     content: {
-      current: 'TBD',
-      past: 'TBD',
+      current: 'Manufacture EMI shield and cooling arrays for LIM and inverter, finalize PCB assembly and subsytem integration, Program inverter through serial connection, EM simulation of subsystem',
+      past: 'CAD for inverter cooling system and EMI shield, LIM performance testing, characterization, and assembly; Designed and manufactured inverter controller PCB and DC input reverse voltage isolation PCB',
       images: [
         propulsion1,
         propulsion2,
