@@ -156,7 +156,7 @@ const CORPORATE_PDF = "/Guadaloop 2024-25 Corporate Packet.pdf";
 // --- PAGE ---
 export default function Sponsors() {
     return (
-        <section className="relative bg-[#171A1C] min-h-screen pt-12 overflow-x-hidden pb-32 font-sans">
+        <section className="relative bg-[#000000] min-h-screen pt-12 overflow-x-hidden pb-32 font-sans">
             <div className="w-full mb-4">
                 <h1 className="font-heading text-3xl md:text-4xl text-center text-white font-bold tracking-tight py-8">
                     Our Sponsors
@@ -171,7 +171,7 @@ export default function Sponsors() {
             {/* Become a Sponsor Section */}
             <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-8 pt-10 pb-16">
                 {/* Left Card */}
-                <div className="bg-zinc-900/80 backdrop-blur-lg border border-zinc-700 rounded-2xl p-8 shadow-xl">
+                <div className="bg-black backdrop-blur-lg border border-zinc-700 rounded-2xl p-8 shadow-xl">
                     <h3 className="text-2xl font-semibold text-[#D89055] mb-4 font-heading">
                         Become a Sponsor
                     </h3>
@@ -191,7 +191,7 @@ export default function Sponsors() {
                 </div>
 
                 {/* Right Card */}
-                <div className="bg-zinc-900/80 backdrop-blur-lg border border-zinc-700 rounded-2xl p-8 shadow-xl">
+                <div className="bg-black backdrop-blur-lg border border-zinc-700 rounded-2xl p-8 shadow-xl">
                     <h3 className="text-2xl font-semibold text-[#D89055] mb-4 font-heading">
                         Our Fundraising Goal: $50,000
                     </h3>
@@ -207,7 +207,7 @@ export default function Sponsors() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, delay: 0.1 }}
                     viewport={{ once: true }}
-                    className="bg-zinc-900/80 backdrop-blur-md rounded-2xl shadow-2xl px-8 py-8 flex flex-col items-center border border-zinc-700"
+                    className="bg-black backdrop-blur-md rounded-2xl shadow-2xl px-8 py-8 flex flex-col items-center border border-zinc-700"
                 >
                     <h3 className="text-2xl font-bold text-[#D89055] mb-8 font-heading">Corporate Package</h3>
                     <iframe
@@ -226,7 +226,7 @@ export default function Sponsors() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
                     viewport={{ once: true }}
-                    className="relative bg-zinc-900/80 backdrop-blur-md border border-zinc-700 rounded-2xl shadow-xl p-8"
+                    className="relative bg-black backdrop-blur-md border border-zinc-700 rounded-2xl shadow-xl p-8"
                 >
                     <div className="text-xl font-bold text-[#81C3F5] mb-2 font-heading">Green Fund Texas 2024</div>
                     <p className="text-white/85 mb-6">
@@ -249,7 +249,7 @@ export default function Sponsors() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.1 }}
                     viewport={{ once: true }}
-                    className="relative bg-zinc-900/80 backdrop-blur-md border border-zinc-700 rounded-2xl shadow-xl p-8"
+                    className="relative bg-black backdrop-blur-md border border-zinc-700 rounded-2xl shadow-xl p-8"
                 >
                     <div className="text-xl font-bold text-[#D89055] mb-2 font-heading">Hornraiser Campaign 2020</div>
                     <p className="text-white/85 mb-6">
@@ -268,7 +268,7 @@ export default function Sponsors() {
             </div>
 
             <div className="text-center z-40 relative mt-12">
-                <div className="inline-block bg-zinc-900/90 px-8 py-6 rounded-2xl shadow-2xl mb-6 border border-zinc-700 max-w-4xl w-full">
+                <div className="inline-block bg-black px-8 py-6 rounded-2xl shadow-2xl mb-6 border border-zinc-700 max-w-4xl w-full">
                     <div className="text-2xl font-heading font-semibold mb-2 text-white/90">
                         SUPPORT TEXAS GUADALOOP
                     </div>
