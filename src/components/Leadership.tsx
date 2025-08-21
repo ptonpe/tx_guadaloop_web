@@ -12,7 +12,7 @@ import iris from "../gallery/iris-headshot.jpg";
 import isabella from "../gallery/isabella-headshot.jpg";
 import karthik from "../gallery/karthik-headshot.jpg";
 import sarai from "../gallery/sarai-headshot.jpg";
-import tre from "../gallery/tre-headshot.jpg";
+import tre from "../gallery/tre_headshot.jpg";
 import pranav from "../gallery/pranav-headshot.jpg";
 import aaron from "../gallery/aaron-headshot.jpg";
 import anneke from "../gallery/anneke-headshot.jpg";
@@ -196,7 +196,7 @@ const bizLeads = [
     title: "Procurement Lead",
     major: "Economics",
     year: "Senior",
-    img: "",
+    img: tre,
     fun: "to be added",
     bio: "",
   },

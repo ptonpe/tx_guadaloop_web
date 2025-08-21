@@ -115,11 +115,11 @@ const teams = [
     id: 'power',
     label: 'Power Electronics',
     description: 'Designs batteries and circuitry that powers all subsystems.',
-    skills: ['Circuit Design', 'PCB', 'Battery Systems'],
+    skills: ['Electrical Design', 'Manufacturing', 'Testing'],
     position: { top: '43%', left: '53%' },
     content: {
-      current: 'TBD',
-      past: 'TBD',
+      current: 'Assembly of the high voltage (HV) and low voltage (LV) systems',
+      past: 'Design and procurement of HV and LV parts and circuit',
       images: [
         power1,
         power2,
