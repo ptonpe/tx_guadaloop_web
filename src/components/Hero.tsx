@@ -79,7 +79,7 @@ const Hero = () => {
           asChild
           className="mt-10 border-2 border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors px-8 py-4 text-lg font-sans"
         >
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfV9aM4GG5WC4rZ14yLJHp-2a-lc8knDPkr4lhoQI5UnenOkA/viewform?usp=header" target="_blank" rel="noopener noreferrer"> 
+          <a href="https://linktr.ee/txguadaloop" target="_blank" rel="noopener noreferrer"> 
             Fall 2025 Interest Form
           </a>
         </Button>
