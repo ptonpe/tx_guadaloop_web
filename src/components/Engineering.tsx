@@ -26,18 +26,16 @@ import embedded2 from "../gallery/embedded_systems/embedded2.jpg";
 import embedded3 from "../gallery/embedded_systems/embedded3.jpg";
 
 
-
-
 const teams = [
   {
     id: 'structures',
-    label: 'Structures',
+    label: 'Structures/Dynamics',
     description: 'Responsible for designing and manufacturing the aerodynamic shell & chassis for our Hyperloop',
-    skills: ['Mechanical design', 'FEA', 'Manufacturing', 'CFD'],
+    skills: ['Mechanical design', 'FEA', 'Manufacturing', 'CFD', 'SolidWorks'],
     position: { top: '58%', left: '30%' },
     content: {
-      current: 'TBD',
-      past: 'TBD',
+      current: 'Manufacturing of Three-Dimensional suspension system; integrating all electronic and mechanical systems through our Chassis and Bogie structural system.',
+      past: 'Finished designing and validating both our frame and bogie systems; designed with Solidworks, ran finite element analysis, and utilized detailed GD&T to create and validate our CAD designs.',
       images: [
         structures1,
         structures2,
@@ -60,22 +58,6 @@ const teams = [
         track2,
         track3,
         track4
-      ]
-    }
-  },
-  {
-    id: 'dynamics',
-    label: 'Dynamics',
-    description: 'Responsible for systems providing stability, safety and braking (e.g. pneumatic braking, safety wheels).',
-    skills: ['CAD', 'FEA', 'MATLAB', 'P&ID'],
-    position: { top: '67%', left: '48%' },
-    content: {
-      current: 'TBD',
-      past: 'TBD',
-      images: [
-        dynamics1,
-        dynamics2,
-        dynamics3,
       ]
     }
   },
