@@ -95,7 +95,7 @@ const engLeads = [
   {
     name: "Iris Nguyen",
     title: "Fluids Lead",
-    major: "Mechanical Engineering",
+    major: "Mechanical Engineering + CS",
     year: "Sophomore",
     img: iris,
     fun: "to be added",

@@ -1,6 +1,6 @@
 
 import React from 'react';
-import timeline from "../gallery/guadaloop-timeline.png";
+import timeline from "../gallery/guad.png";
 
 const Stats = () => {
   return (
