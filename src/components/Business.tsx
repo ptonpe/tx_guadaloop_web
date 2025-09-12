@@ -9,6 +9,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import businessPic from "../gallery/business-background.jpg";
+import internalDevImage from "../gallery/internal-dev.jpg";
 
 const TEAMS = [
   {
@@ -22,7 +23,7 @@ const TEAMS = [
       "Competition Logistics",
     ],
     icon: BarChart3,
-    image: "/images/internal-showcase.png",
+    image: internalDevImage,
   },
   {
     id: "analytics",
@@ -197,11 +198,21 @@ export default function BusinessTeams() {
             transition={{ duration: 0.45, delay: 0.08 }}
             className="relative"
           >
-            <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/0 shadow-2xl md:h-[24rem] flex items-center justify-center">
-              <div className="text-center text-white/60">
-                <p className="text-lg font-medium">Stay tuned for photos</p>
-                <p className="text-sm mt-2">Coming soon...</p>
-              </div>
+            <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/0 shadow-2xl md:h-[24rem]">
+              {activeTeam.image && typeof activeTeam.image === 'string' && activeTeam.image.startsWith('/images/') ? (
+                <div className="flex items-center justify-center h-full text-center text-white/60">
+                  <div>
+                    <p className="text-lg font-medium">Stay tuned for photos</p>
+                    <p className="text-sm mt-2">Coming soon...</p>
+                  </div>
+                </div>
+              ) : (
+                <img
+                  src={activeTeam.image}
+                  alt={`${activeTeam.label} team showcase`}
+                  className="h-full w-full object-cover"
+                />
+              )}
               <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
             </div>
           </motion.div>
