@@ -9,6 +9,7 @@ import fullHall from "../gallery/fullHall.png";
 import guadHall from "../gallery/3DHall.png";
 import vrGraph from "../gallery/vrGraph.png";
 import podSpecs from "../gallery/podSpecs.png";
+import TimelineDemo from "./ui/timeline-demo";
 
 type Tile = {
     src: string;
@@ -149,6 +150,9 @@ export default function Research() {
                     </div>
                 </div>
             </div>
+
+            {/* Timeline Section */}
+            <TimelineDemo />
 
             {/* Lightbox */}
             <AnimatePresence>
