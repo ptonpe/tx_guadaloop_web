@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from "react";
 import ehwPic from "../gallery/ehw-landing.jpg";
 import groupPic from "../gallery/group-pic.png";
+import { Link } from "react-router-dom";
 
 import pic1 from "../gallery/IMG_3734.jpeg";
 import pic2 from "../gallery/IMG_3749.jpeg";
@@ -44,7 +45,7 @@ const Hero = () => {
     });
   };
 
-  
+
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -75,13 +76,13 @@ const Hero = () => {
         >
           Texas Guadaloop
         </motion.h1>
-        <Button 
+        <Button
           asChild
           className="mt-10 border-2 border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors px-8 py-4 text-lg font-sans"
         >
-          <a href="https://linktr.ee/txguadaloop" target="_blank" rel="noopener noreferrer"> 
-            Fall 2025 Interest Form
-          </a>
+          <Link to="/press+events" className="text-white hover:underline">
+            Read our weekly blogs!
+          </Link>
         </Button>
       </div>
 
