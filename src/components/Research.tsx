@@ -9,6 +9,7 @@ import fullHall from "../gallery/fullHall.png";
 import guadHall from "../gallery/3DHall.png";
 import vrGraph from "../gallery/vrGraph.png";
 import podSpecs from "../gallery/podSpecs.png";
+import TimelineDemo from "./ui/timeline-demo";
 
 import furioso1 from "../gallery/GUAD_pod_evo/Furioso/furioso_design.jpg";
 import furioso2 from "../gallery/GUAD_pod_evo/Furioso/furioso.jpg";
@@ -533,10 +534,10 @@ export default function Research() {
                 </div>
             </div>
 
-            {/* ===== Timeline Section ===== */}
-            <ScrollingTimeline />
+            {/* Timeline Section */}
+            <TimelineDemo />
 
-            {/* Lightbox for tiles */}
+            {/* Lightbox */}
             <AnimatePresence>
                 {openIx !== null && (
                     <motion.div
