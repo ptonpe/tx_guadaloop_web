@@ -15,6 +15,7 @@ import Sponsors from "./components/Sponsors";
 import Press from "./components/Press";
 
 
+
 const queryClient = new QueryClient();
 
 const App = () => (
