@@ -1,13 +1,22 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import posthog from 'posthog-js';
+// analytics/usePageTracking.ts
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { usePostHog } from "posthog-js/react";
 
 const usePageTracking = () => {
-  const location = useLocation();
+  const { pathname, search } = useLocation();
+  const posthog = usePostHog();
 
   useEffect(() => {
-    posthog.capture('page_view', { path: location.pathname });
-  }, [location]);
+    if (!posthog) return;
+    posthog.capture("$pageview", {
+      $current_url: window.location.href,
+      $pathname: pathname,
+      $referrer: document.referrer || undefined,
+      // optional: UTM capture for SPA
+      ...(search ? Object.fromEntries(new URLSearchParams(search)) : {}),
+    });
+  }, [pathname, search, posthog]);
 };
 
 export default usePageTracking;

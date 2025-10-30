@@ -14,23 +14,14 @@ import Leadership from "./components/Leadership";
 import Sponsors from "./components/Sponsors";
 import Press from "./components/Press";
 import usePageTracking from "./hooks/usePageTracking";
-import posthog from 'posthog-js';
-
 
 const queryClient = new QueryClient();
-posthog.init(import.meta.env.VITE_POSTHOG_KEY, {
-  api_host: 'https://app.posthog.com',
-  capture_pageview: false, // disable auto pageview if you’re doing it manually
-});
 
-const App = () => {
+// Component that uses the router context
+const AppContent = () => {
   usePageTracking();
+  
   return (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Index />} />
@@ -43,10 +34,21 @@ const App = () => {
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
-  </BrowserRouter>
-    </TooltipProvider>
-    <Analytics />
-  </QueryClientProvider>
+  );
+};
+
+const App = () => {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <AppContent />
+        </BrowserRouter>
+        <Analytics />
+      </TooltipProvider>
+    </QueryClientProvider>
   );
 };
 
