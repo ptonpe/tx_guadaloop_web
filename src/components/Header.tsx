@@ -34,6 +34,7 @@ const Header = () => {
     "Research",
     "Sponsors",
     "Press+Events",
+    "Blogs"
   ];
 
   const handleNavClick = (section: string, where: "desktop" | "mobile") => {

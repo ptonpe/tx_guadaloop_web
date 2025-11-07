@@ -13,6 +13,7 @@ import Research from "./components/Research";
 import Leadership from "./components/Leadership";
 import Sponsors from "./components/Sponsors";
 import Press from "./components/Press";
+import Blogs from "./components/Blogs";
 import usePageTracking from "./hooks/usePageTracking";
 
 const queryClient = new QueryClient();
@@ -31,6 +32,8 @@ const AppContent = () => {
         <Route path="leadership" element={<Leadership />} />
         <Route path="sponsors" element={<Sponsors />} />
         <Route path="Press+Events" element={<Press />} />
+        <Route path="blogs" element={<Blogs />} />
+        <Route path="Blogs" element={<Blogs />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
