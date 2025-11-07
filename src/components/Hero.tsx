@@ -80,7 +80,7 @@ const Hero = () => {
           asChild
           className="mt-10 border-2 border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors px-8 py-4 text-lg font-sans"
         >
-          <Link to="/press+events" className="text-white hover:underline">
+          <Link to="/blogs" className="text-white hover:underline">
             Read our weekly blogs!
           </Link>
         </Button>
