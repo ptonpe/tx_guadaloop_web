@@ -9,8 +9,7 @@ import tarka from "../logos/tarka-logo.jpg";
 import vicor from "../logos/vicor-logo.webp";
 import mws from "../logos/mws-logo.jpg";
 import ti from "../logos/ti-logo.png";
-import packet from "../lib/corporate-packet24-25.pdf";
-import { cn } from "@/lib/utils";
+import packet from "../lib/Guadaloop Revamped Corporate Packet (2) 2.pdf";
 
 const fundraisingData = [
     { label: "$25,000 — Pod Construction", amount: 25000, key: "pod" },
@@ -151,7 +150,6 @@ const FundProgress = ({ chunks }) => {
 };
 
 
-const CORPORATE_PDF = "/Guadaloop 2024-25 Corporate Packet.pdf";
 
 // --- PAGE ---
 export default function Sponsors() {
@@ -180,10 +178,10 @@ export default function Sponsors() {
                     </p>
                     <p className="text-white/90 text-md leading-relaxed mb-6">
                         Contributions may be financial or material. Email us at{" "}
-                        <span className="text-[#81C3F5]">uthyperloopengineering@gmail.com</span> to learn how you can help.
+                        <span className="text-[#81C3F5]">partnerships@txguadaloop.org</span> to learn how you can help.
                     </p>
                     <a
-                        href="mailto:uthyperloopengineering@gmail.com"
+                        href="mailto:partnerships@txguadaloop.org"
                         className="inline-block mt-2 px-6 py-2 bg-[#262A2F] text-[#D89055] rounded-full text-md font-semibold shadow border border-[#393D41] hover:scale-105 transition"
                     >
                         Contact Us
