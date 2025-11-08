@@ -56,12 +56,13 @@ const Hero = () => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8 }}
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bg-center "
           style={{
             backgroundImage: backgrounds[backgroundIndex]
           }}
         />
       </AnimatePresence>
+      <div className="absolute inset-0 bg-black/30 z-0" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/40 z-0" />
 
       <div className="container mx-auto px-4 z-10 text-left">
