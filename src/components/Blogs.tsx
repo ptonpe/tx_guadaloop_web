@@ -19,9 +19,21 @@ const Blogs = () => {
   const posts = blogPosts;
 
   const tags = useMemo(() => {
-    const set = new Set<string>();
-    posts.forEach((post) => post.tags.forEach((tag) => set.add(tag)));
-    return Array.from(set).sort();
+    const counts = new Map<string, number>();
+    posts.forEach((post) => {
+      post.tags.forEach((tag) => {
+        counts.set(tag, (counts.get(tag) || 0) + 1);
+      });
+    });
+    return Array.from(counts.entries())
+      .sort((a, b) => {
+        if (b[1] !== a[1]) {
+          return b[1] - a[1];
+        }
+        return a[0].localeCompare(b[0]);
+      })
+      .slice(0, 10)
+      .map(([tag]) => tag);
   }, [posts]);
 
   const filteredPosts = useMemo(() => {
@@ -53,9 +65,8 @@ const Blogs = () => {
         <div className="relative mx-auto flex max-w-6xl flex-col gap-10 px-6 py-24 lg:flex-row">
           <div className="flex-1 space-y-6">
             <p className="text-xs uppercase tracking-[0.4em] text-green-300">
-              Research Dispatch
             </p>
-            <h1 className="font-heading text-4xl leading-tight text-white md:text-5xl">
+            <h1 className="font-heading text-4xl leading-tight text-[#D89055] md:text-5xl">
               Stay posted on our weekly blogs!
             </h1>
 
@@ -72,14 +83,6 @@ const Blogs = () => {
                   </Link>
                 </Button>
               )}
-              <Button
-                variant="outline"
-                className="border-white/30 text-white hover:bg-white/10"
-                onClick={() => trackEvent("blog_updates_subscribe_clicked")}
-              >
-                Get emailed updates
-                <ArrowUpRight className="ml-2 h-4 w-4" />
-              </Button>
             </div>
           </div>
           {heroPost && (
@@ -90,7 +93,7 @@ const Blogs = () => {
               <h2 className="mt-2 text-2xl font-semibold text-white">
                 {heroPost.title}
               </h2>
-              <p className="mt-4 text-gray-300">{heroPost.excerpt}</p>
+              <p className="mt-4 text-slate-200">{heroPost.excerpt}</p>
               <div className="mt-6 flex items-center justify-between text-sm text-gray-400">
                 <span className="flex items-center gap-2">
                   <Calendar className="h-4 w-4" />
@@ -98,7 +101,7 @@ const Blogs = () => {
                     ? format(new Date(heroPost.publishedAt), "MMM d, yyyy")
                     : "Date TBC"}
                 </span>
-                <Button variant="ghost" className="text-white" asChild>
+                <Button variant="ghost" className="text-[#6FB5E8]" asChild>
                   <Link
                     to={`/blogs/${heroPost.slug}`}
                     onClick={() => handlePostSelect(heroPost, "hero_card")}
@@ -116,10 +119,10 @@ const Blogs = () => {
       <section className="mx-auto max-w-6xl px-6 py-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="text-2xl font-semibold text-white">
+            <h3 className="text-2xl font-semibold text-[#D89055]">
               Research blogs
             </h3>
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-slate-300">
               Fresh insight from the teams building Guadaloop. Updated weekly.
             </p>
           </div>
@@ -132,7 +135,7 @@ const Blogs = () => {
                 "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors",
                 activeTag
                   ? "border-white/20 text-gray-400 hover:border-white/40 hover:text-white"
-                  : "border-white bg-white text-black"
+                  : "border-[#6FB5E8] bg-[#6FB5E8] text-black"
               )}
               onClick={() => handleFilterChange(null)}
             >
@@ -145,8 +148,8 @@ const Blogs = () => {
                 className={cn(
                   "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors",
                   activeTag === tag
-                    ? "border-white bg-white text-black"
-                    : "border-white/20 text-gray-300 hover:border-white/40 hover:text-white"
+                    ? "border-[#6FB5E8] bg-[#6FB5E8] text-black"
+                    : "border-white/20 text-[#6FB5E8] hover:border-white/40 hover:text-white"
                 )}
                 onClick={() =>
                   handleFilterChange(activeTag === tag ? null : tag)
@@ -193,7 +196,7 @@ const Blogs = () => {
                     loading="lazy"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center bg-gradient-to-br from-emerald-500/20 to-blue-500/20 text-sm uppercase tracking-[0.3em] text-white/60">
+                    <div className="flex h-full items-center justify-center bg-gradient-to-br from-[#6FB5E8]/20 to-blue-500/20 text-sm uppercase tracking-[0.3em] text-white/60">
                     GUAD RESEARCH
                   </div>
                 )}
@@ -213,21 +216,21 @@ const Blogs = () => {
                 <p className="flex-1 text-sm leading-relaxed text-gray-300">
                   {post.excerpt}
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  {post.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-white/10 px-3 py-1 text-xs text-gray-400"
+                  <div className="flex flex-wrap gap-2 text-[#6FB5E8]">
+                    {post.tags.slice(0, 3).map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-white/10 px-3 py-1 text-xs text-gray-400"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
                 <div className="mt-4 flex items-center justify-between text-sm text-gray-400">
-                  <span>{post.readingTime}</span>
+                  <span className="text-[#6FB5E8]">{post.readingTime}</span>
                   <Button
                     variant="ghost"
-                    className="justify-start px-0 text-sm text-white hover:text-green-200"
+                    className="justify-start px-0 text-sm text-[#6FB5E8] hover:text-green-200"
                     asChild
                   >
                     <Link

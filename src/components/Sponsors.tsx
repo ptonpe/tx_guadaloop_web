@@ -12,9 +12,9 @@ import ti from "../logos/ti-logo.png";
 import packet from "../lib/Guadaloop Revamped Corporate Packet (2) 2.pdf";
 
 const fundraisingData = [
-    { label: "$25,000 — Pod Construction", amount: 25000, key: "pod" },
-    { label: "$15,000 — Test Track", amount: 15000, key: "track" },
-    { label: "$10,800 — Competition", amount: 10800, key: "comp" },
+    { label: "$25,000 — Pod Construction", amount: 60000, key: "pod" },
+    { label: "$15,000 — Test Track", amount: 25000, key: "track" },
+    { label: "$10,800 — Competition", amount: 15000, key: "comp" },
 ];
 
 
@@ -30,25 +30,25 @@ const sponsors = [
 
 const progressChunks = [
     {
-        label: "$25,000",
-        value: 25000,
+        label: "$60,000",
+        value: 60000,
         color: "bg-white/90",
         text: "Pod Construction: Research and construction of a functional, levitating hyperloop system",
     },
     {
-        label: "$15,000",
-        value: 15000,
+        label: "$25,000",
+        value: 25000,
         color: "bg-white/70",
         text: "Test Track: Development of complementary test track",
     },
     {
-        label: "$10,800",
-        value: 10800,
+        label: "$15,000",
+        value: 15000,
         color: "bg-white/40",
         text: "Competition: Competition-related expenses (shipping and travel)",
     },
 ];
-const totalGoal = 50000;
+const totalGoal = 100000;
 
 function LogoCarousel({ sponsors, speed = 40 }) {
     const logos = [...sponsors, ...sponsors];
@@ -191,7 +191,7 @@ export default function Sponsors() {
                 {/* Right Card */}
                 <div className="bg-black backdrop-blur-lg border border-zinc-700 rounded-2xl p-8 shadow-xl">
                     <h3 className="text-2xl font-semibold text-[#D89055] mb-4 font-heading">
-                        Our Fundraising Goal: $50,000
+                        Our Fundraising Goal: $100,000
                     </h3>
                     <FundProgress chunks={progressChunks} />
                 </div>
